@@ -2,16 +2,16 @@ from datetime import date
 
 from django.core.validators import MinValueValidator
 from django.db import models
-from django.db.models import Sum
+from django.db.models import Case, F, IntegerField, Sum, Value, When
 
 
 class Doador(models.Model):
     organizacao = models.ForeignKey(
-        "organizacoes.Organizacao", on_delete=models.PROTECT, related_name="doadores"
+        "organizacoes.Organizacao", on_delete=models.PROTECT, related_name="doadores", verbose_name="Organização"
     )
     nome = models.CharField(max_length=150)
     telefone = models.CharField(max_length=20, blank=True)
-    email = models.EmailField(blank=True)
+    email = models.EmailField("E-mail", blank=True)
     criado_em = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -22,15 +22,41 @@ class Doador(models.Model):
         return self.nome
 
 
+class ProdutoQuerySet(models.QuerySet):
+    def com_saldo(self):
+        """Anota `saldo_calc` (entradas - saídas) numa única consulta, evitando N+1 na listagem."""
+        return self.annotate(
+            saldo_calc=Sum(
+                Case(
+                    When(movimentacoes__tipo="entrada", then=F("movimentacoes__quantidade")),
+                    When(movimentacoes__tipo="saida", then=-F("movimentacoes__quantidade")),
+                    default=Value(0),
+                    output_field=IntegerField(),
+                )
+            )
+        )
+
+
 class Produto(models.Model):
-    UNIDADES = [("un", "Unidade"), ("kg", "Quilo"), ("l", "Litro"), ("pct", "Pacote")]
+    CATEGORIAS = [
+        ("racao", "Ração"),
+        ("medicamentos", "Medicamentos"),
+        ("acessorios", "Acessórios"),
+        ("higiene", "Higiene"),
+        ("outros", "Outros"),
+    ]
+    UNIDADES = [("un", "Unidade"), ("kg", "Quilo"), ("l", "Litro"), ("pct", "Pacote"), ("cx", "Caixa")]
 
     organizacao = models.ForeignKey(
-        "organizacoes.Organizacao", on_delete=models.PROTECT, related_name="produtos"
+        "organizacoes.Organizacao", on_delete=models.PROTECT, related_name="produtos", verbose_name="Organização"
     )
-    nome = models.CharField(max_length=100)
+    nome = models.CharField("Nome do produto", max_length=100)
+    categoria = models.CharField(max_length=15, choices=CATEGORIAS, default="outros")
     unidade = models.CharField(max_length=5, choices=UNIDADES, default="un")
-    estoque_minimo = models.PositiveIntegerField(default=0)
+    estoque_minimo = models.PositiveIntegerField("Estoque mínimo", default=0)
+    observacoes = models.TextField("Observações", blank=True)
+
+    objects = ProdutoQuerySet.as_manager()
 
     class Meta:
         ordering = ["nome"]
@@ -38,10 +64,20 @@ class Produto(models.Model):
     def __str__(self):
         return self.nome
 
-    def saldo(self):
-        entradas = self.movimentacoes.filter(tipo="entrada").aggregate(t=Sum("quantidade"))["t"] or 0
-        saidas = self.movimentacoes.filter(tipo="saida").aggregate(t=Sum("quantidade"))["t"] or 0
+    def saldo(self, excluindo=None):
+        qs = self.movimentacoes.all()
+        if excluindo is not None and excluindo.pk:
+            qs = qs.exclude(pk=excluindo.pk)
+        entradas = qs.filter(tipo="entrada").aggregate(t=Sum("quantidade"))["t"] or 0
+        saidas = qs.filter(tipo="saida").aggregate(t=Sum("quantidade"))["t"] or 0
         return entradas - saidas
+
+    @property
+    def estoque_baixo(self):
+        saldo = getattr(self, "saldo_calc", None)
+        if saldo is None:
+            saldo = self.saldo()
+        return (saldo or 0) <= self.estoque_minimo
 
 
 class Movimentacao(models.Model):
@@ -54,7 +90,7 @@ class Movimentacao(models.Model):
     doador = models.ForeignKey(
         Doador, on_delete=models.SET_NULL, null=True, blank=True, related_name="doacoes"
     )
-    observacao = models.CharField(max_length=200, blank=True)
+    observacao = models.CharField("Observação", max_length=200, blank=True)
     criado_em = models.DateTimeField(auto_now_add=True)
 
     class Meta:

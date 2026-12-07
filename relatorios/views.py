@@ -5,30 +5,24 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Min, Q
 from django.http import HttpResponse
 from django.shortcuts import render
+from django.utils import timezone
 
 from animais.models import Animal
-from animais.views import animais_permitidos
+from core.escopo import animais_permitidos, eh_admin as usuario_eh_admin, organizacao_de
 from organizacoes.models import Organizacao
 from petcare.models import RegistroSaude
 
 
-def formatar_idade(meses):
-    if meses is None:
-        return "Não informada"
-    anos, resto = divmod(meses, 12)
-    partes = []
-    if anos:
-        partes.append(f"{anos} ano" + ("s" if anos > 1 else ""))
-    if resto:
-        partes.append(f"{resto} " + ("mês" if resto == 1 else "meses"))
-    return " e ".join(partes) if partes else "Menos de 1 mês"
+def protege_csv(valor):
+    """Evita "injeção de fórmula" ao abrir o CSV no Excel/Sheets: texto que começa com = + - @ vira texto puro."""
+    texto = "" if valor is None else str(valor)
+    return "'" + texto if texto[:1] in ("=", "+", "-", "@", "\t", "\r") else texto
 
 
 def montar_relatorio(request):
     user = request.user
-    perfil = getattr(user, "perfil", None)
-    eh_admin = perfil is not None and perfil.tipo == "admin"
-    hoje = date.today()
+    eh_admin = usuario_eh_admin(user)
+    hoje = timezone.localdate()
     limite = hoje + timedelta(days=7)
 
     org = request.GET.get("organizacao", "")
@@ -58,8 +52,6 @@ def montar_relatorio(request):
         .order_by("nome")
     )
     lista_animais = list(animais)
-    for a in lista_animais:
-        a.idade_texto = formatar_idade(a.idade_meses)
 
     registros = RegistroSaude.objects.filter(animal__in=animais_base).select_related(
         "animal", "animal__organizacao"
@@ -81,8 +73,8 @@ def montar_relatorio(request):
             escolhida = Organizacao.objects.filter(pk=int(org)).first()
             if escolhida:
                 nome_ong = escolhida.nome
-    elif perfil is not None and perfil.organizacao is not None:
-        nome_ong = perfil.organizacao.nome
+    elif organizacao_de(user) is not None:
+        nome_ong = organizacao_de(user).nome
     else:
         nome_ong = "Sem organização"
 
@@ -97,11 +89,12 @@ def montar_relatorio(request):
             for valor, nome in Animal.SITUACOES
         ],
         "total_registros": registros.count(),
-        "vencidos": registros.filter(data_retorno__lt=hoje).count(),
-        "proximos": registros.filter(data_retorno__gte=hoje, data_retorno__lte=limite).count(),
+        "vencidos": registros.filter(status="pendente", data_retorno__lt=hoje).count(),
+        "proximos": registros.filter(status="pendente", data_retorno__gte=hoje, data_retorno__lte=limite).count(),
     }
 
     return {
+        "cab_titulo": "Relatórios",
         "nome_ong": nome_ong,
         "eh_admin": eh_admin,
         "animais": lista_animais,
@@ -139,7 +132,7 @@ def saude_csv(request):
     if tabela == "animais":
         escritor.writerow(["Nome", "Espécie", "Raça", "Idade", "Situação", "ONG", "Vacinas", "Próximo retorno"])
         for a in dados["animais"]:
-            escritor.writerow([
+            escritor.writerow([protege_csv(c) for c in [
                 a.nome,
                 a.get_especie_display(),
                 a.raca,
@@ -148,16 +141,17 @@ def saude_csv(request):
                 a.organizacao.nome,
                 a.total_vacinas,
                 a.proximo_retorno.strftime("%d/%m/%Y") if a.proximo_retorno else "",
-            ])
+            ]])
     else:
-        escritor.writerow(["Animal", "ONG", "Tipo", "Descrição", "Data", "Retorno"])
+        escritor.writerow(["Animal", "ONG", "Tipo", "Descrição", "Data", "Retorno", "Situação"])
         for r in dados["registros"]:
-            escritor.writerow([
+            escritor.writerow([protege_csv(c) for c in [
                 r.animal.nome,
                 r.animal.organizacao.nome,
                 r.get_tipo_display(),
                 r.descricao,
                 r.data.strftime("%d/%m/%Y"),
                 r.data_retorno.strftime("%d/%m/%Y") if r.data_retorno else "",
-            ])
+                r.get_status_display(),
+            ]])
     return resposta

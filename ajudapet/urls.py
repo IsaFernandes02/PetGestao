@@ -1,14 +1,13 @@
 from django.urls import path
+from django.views.generic import RedirectView
 
-from . import views
+from core.crud import urls_do_recurso
 
-app_name = "ajudapet"
+from .views import recurso_doadores, recurso_movimentacoes, recurso_produtos
 
-urlpatterns = [
-    path("", views.produtos, name="produtos"),
-    path("produtos/novo/", views.produto_criar, name="produto_criar"),
-    path("doadores/", views.doadores, name="doadores"),
-    path("doadores/novo/", views.doador_criar, name="doador_criar"),
-    path("movimentacoes/", views.movimentacoes, name="movimentacoes"),
-    path("movimentacoes/nova/", views.movimentacao_criar, name="movimentacao_criar"),
-]
+urlpatterns = (
+    [path("", RedirectView.as_view(pattern_name="ajudapet_produtos_lista", permanent=False), name="ajudapet")]
+    + urls_do_recurso(recurso_produtos, "produtos/")
+    + urls_do_recurso(recurso_movimentacoes, "movimentacoes/")
+    + urls_do_recurso(recurso_doadores, "doadores/")
+)

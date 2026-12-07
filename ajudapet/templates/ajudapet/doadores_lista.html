@@ -1,0 +1,8 @@
+{% extends "crud/lista.html" %}
+{% block thead %}<th>Doador</th><th>Contato</th><th>Doações</th><th>Cadastro</th>{% endblock %}
+{% block linha %}
+  <td><div class="animal-name-info"><strong>{{ obj.nome }}</strong><span>Doador #{{ obj.pk }}</span></div></td>
+  <td><div class="volunteer-contact"><span>{{ obj.email|default:"Sem e-mail" }}</span><span>{{ obj.telefone|default:"" }}</span></div></td>
+  <td>{{ obj.n_doacoes }} doaç{{ obj.n_doacoes|pluralize:"ão,ões" }}</td>
+  <td>{{ obj.criado_em|date:"d/m/Y" }}</td>
+{% endblock %}

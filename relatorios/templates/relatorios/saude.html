@@ -1,216 +1,98 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Relatório | PetGestão</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: #f3f6f4; color: #222; }
-    header { background: #2e7d5b; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    header h1 { margin: 0; font-size: 22px; }
-    header a { color: #fff; text-decoration: none; margin-right: 16px; }
-    header button { background: #fff; color: #2e7d5b; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; }
-    main { padding: 24px; max-width: 1100px; margin: 0 auto; }
-    .card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
-    .titulo-ong { margin: 0; color: #2e7d5b; font-size: 26px; }
-    .sub { color: #666; margin: 4px 0 0; font-size: 14px; }
-    .cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
-    .cartao { background: #f3f6f4; border-radius: 10px; padding: 14px; }
-    .cartao .num { font-size: 28px; font-weight: bold; color: #2e7d5b; }
-    .cartao .rot { font-size: 13px; color: #555; }
-    .cartao.alerta .num { color: #b00020; }
-    .cartao.atencao .num { color: #b26a00; }
-    .cartao ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
-    .filtros { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
-    .filtros label { display: block; font-size: 13px; margin-bottom: 4px; }
-    .filtros select, .filtros input { padding: 8px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
-    table { width: 100%; border-collapse: collapse; }
-    th { background: #e8f1ec; }
-    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #eee; font-size: 14px; }
-    .btn { display: inline-block; background: #2e7d5b; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; text-decoration: none; cursor: pointer; font-size: 14px; }
-    .btn-cinza { background: #777; }
-    .acoes { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tabela-scroll { overflow-x: auto; }
-    .vencido { color: #b00020; font-weight: bold; }
-    .proximo { color: #b26a00; font-weight: bold; }
-    .etiqueta { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #e3f4ea; color: #1f5c40; }
-    .cab-impressao { display: none; }
-    h3 { margin: 0 0 12px; }
-    @media print {
-      header, .filtros-card, .acoes { display: none; }
-      body { background: #fff; }
-      .card { box-shadow: none; padding: 0; margin-bottom: 24px; }
-      .cab-impressao { display: block; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>PetGestão</h1>
+{% extends "base.html" %}
+{% block title %}Relatórios{% endblock %}
+{% block conteudo %}
+<section class="animals-container">
+  <div class="page-heading">
     <div>
-      <a href="{% url 'home' %}">Início</a>
-      <a href="{% url 'animais:lista' %}">Animais</a>
-      <a href="{% url 'petcare:lista' %}?tipo=vacina">Vacinas</a>
-      <a href="{% url 'petcare:lista' %}">PetCare</a>
-      <a href="{% url 'relatorios:saude' %}">Relatórios</a> <a href="{% url 'ajudapet:produtos' %}">AjudaPet</a>
+      <span class="page-eyebrow">ACOMPANHAMENTO</span>
+      <h1>Relatórios</h1>
+      <p>Relatório de animais e saúde · {{ nome_ong }} · emitido em {{ hoje|date:"d/m/Y" }}</p>
+    </div>
+    <div class="acoes-cabecalho">
+      <button type="button" class="secondary-button" onclick="window.print()"><i data-lucide="printer"></i> Imprimir</button>
+      <a class="secondary-button" href="{% url 'relatorio_saude_csv' %}?{{ query }}&tabela=animais"><i data-lucide="download"></i> Animais (CSV)</a>
+      <a class="primary-button" href="{% url 'relatorio_saude_csv' %}?{{ query }}&tabela=saude"><i data-lucide="download"></i> Saúde (CSV)</a>
+    </div>
+  </div>
+
+  <section class="animal-stats">
+    <article class="animal-stat-card"><div class="stat-icon stat-blue"><i data-lucide="paw-print"></i></div><div><span>Animais</span><strong>{{ resumo.total_animais }}</strong></div></article>
+    <article class="animal-stat-card"><div class="stat-icon stat-green"><i data-lucide="clipboard-list"></i></div><div><span>Registros de saúde</span><strong>{{ resumo.total_registros }}</strong></div></article>
+    <article class="animal-stat-card"><div class="stat-icon stat-orange"><i data-lucide="triangle-alert"></i></div><div><span>Retornos vencidos</span><strong>{{ resumo.vencidos }}</strong></div></article>
+    <article class="animal-stat-card"><div class="stat-icon stat-purple"><i data-lucide="calendar-clock"></i></div><div><span>Retornos em 7 dias</span><strong>{{ resumo.proximos }}</strong></div></article>
+  </section>
+
+  <section class="animals-panel">
+    <div class="panel-heading"><div><h2>Resumo</h2><p>Distribuição dos animais filtrados.</p></div></div>
+    <div class="resumo-listas">
+      <div><strong>Por espécie</strong><ul>{% for nome, qtd in resumo.por_especie %}<li>{{ nome }}: {{ qtd }}</li>{% endfor %}</ul></div>
+      <div><strong>Por situação</strong><ul>{% for nome, qtd in resumo.por_situacao %}<li>{{ nome }}: {{ qtd }}</li>{% endfor %}</ul></div>
+    </div>
+  </section>
+
+  <section class="animals-panel bloco-relatorio filtros-relatorio">
+    <form method="get" class="form-grid filtros-rel">
       {% if eh_admin %}
-      <a href="{% url 'organizacoes:lista' %}">Organizações</a>
+      <div class="form-field">
+        <label for="organizacao">ONG</label>
+        <select name="organizacao" id="organizacao">
+          <option value="">Todas</option>
+          {% for o in organizacoes %}<option value="{{ o.pk }}"{% if filtros.organizacao == o.pk|stringformat:"s" %} selected{% endif %}>{{ o.nome }}</option>{% endfor %}
+        </select>
+      </div>
       {% endif %}
-      <form method="post" action="{% url 'logout' %}" style="display:inline">
-        {% csrf_token %}
-        <button type="submit">Sair</button>
-      </form>
-    </div>
-  </header>
-
-  <main>
-    <div class="card">
-      <p class="sub">Relatório da ONG</p>
-      <h2 class="titulo-ong">{{ nome_ong }}</h2>
-      <p class="sub">Emitido em {{ hoje|date:"d/m/Y" }} por {{ request.user.username }}</p>
-    </div>
-
-    <div class="card">
-      <div class="cartoes">
-        <div class="cartao">
-          <div class="num">{{ resumo.total_animais }}</div>
-          <div class="rot">Animais</div>
-        </div>
-        <div class="cartao">
-          <div class="rot"><strong>Por espécie</strong></div>
-          <ul>
-            {% for nome, qtd in resumo.por_especie %}
-            <li>{{ nome }}: {{ qtd }}</li>
-            {% endfor %}
-          </ul>
-        </div>
-        <div class="cartao">
-          <div class="rot"><strong>Por situação</strong></div>
-          <ul>
-            {% for nome, qtd in resumo.por_situacao %}
-            <li>{{ nome }}: {{ qtd }}</li>
-            {% endfor %}
-          </ul>
-        </div>
-        <div class="cartao">
-          <div class="num">{{ resumo.total_registros }}</div>
-          <div class="rot">Registros de saúde</div>
-        </div>
-        <div class="cartao alerta">
-          <div class="num">{{ resumo.vencidos }}</div>
-          <div class="rot">Retornos vencidos</div>
-        </div>
-        <div class="cartao atencao">
-          <div class="num">{{ resumo.proximos }}</div>
-          <div class="rot">Retornos nos próximos 7 dias</div>
-        </div>
+      <div class="form-field">
+        <label for="especie">Espécie</label>
+        <select name="especie" id="especie"><option value="">Todas</option>{% for valor, nome in especies %}<option value="{{ valor }}"{% if filtros.especie == valor %} selected{% endif %}>{{ nome }}</option>{% endfor %}</select>
       </div>
-    </div>
-
-    <div class="card filtros-card">
-      <form method="get" class="filtros">
-        {% if eh_admin %}
-        <div>
-          <label for="organizacao">ONG</label>
-          <select name="organizacao" id="organizacao">
-            <option value="">Todas</option>
-            {% for o in organizacoes %}
-              <option value="{{ o.pk }}" {% if filtros.organizacao == o.pk|stringformat:"s" %}selected{% endif %}>{{ o.nome }}</option>
-            {% endfor %}
-          </select>
-        </div>
-        {% endif %}
-        <div>
-          <label for="especie">Espécie</label>
-          <select name="especie" id="especie">
-            <option value="">Todas</option>
-            {% for valor, nome in especies %}
-              <option value="{{ valor }}" {% if filtros.especie == valor %}selected{% endif %}>{{ nome }}</option>
-            {% endfor %}
-          </select>
-        </div>
-        <div>
-          <label for="situacao">Situação</label>
-          <select name="situacao" id="situacao">
-            <option value="">Todas</option>
-            {% for valor, nome in situacoes %}
-              <option value="{{ valor }}" {% if filtros.situacao == valor %}selected{% endif %}>{{ nome }}</option>
-            {% endfor %}
-          </select>
-        </div>
-        <div>
-          <label for="tipo">Tipo de registro</label>
-          <select name="tipo" id="tipo">
-            <option value="">Todos</option>
-            {% for valor, nome in tipos %}
-              <option value="{{ valor }}" {% if filtros.tipo == valor %}selected{% endif %}>{{ nome }}</option>
-            {% endfor %}
-          </select>
-        </div>
-        <div>
-          <label for="inicio">De</label>
-          <input type="date" name="inicio" id="inicio" value="{{ filtros.inicio }}">
-        </div>
-        <div>
-          <label for="fim">Até</label>
-          <input type="date" name="fim" id="fim" value="{{ filtros.fim }}">
-        </div>
-        <button class="btn" type="submit">Filtrar</button>
-        <a class="btn btn-cinza" href="{% url 'relatorios:saude' %}">Limpar</a>
-      </form>
-    </div>
-
-    <div class="card">
-      <div class="acoes" style="margin-bottom:16px">
-        <button class="btn" onclick="window.print()">Imprimir</button>
-        <a class="btn" href="{% url 'relatorios:saude_csv' %}?{{ query }}&tabela=animais">Exportar animais (CSV)</a>
-        <a class="btn" href="{% url 'relatorios:saude_csv' %}?{{ query }}&tabela=saude">Exportar saúde (CSV)</a>
+      <div class="form-field">
+        <label for="situacao">Situação</label>
+        <select name="situacao" id="situacao"><option value="">Todas</option>{% for valor, nome in situacoes %}<option value="{{ valor }}"{% if filtros.situacao == valor %} selected{% endif %}>{{ nome }}</option>{% endfor %}</select>
       </div>
+      <div class="form-field">
+        <label for="tipo">Tipo de registro</label>
+        <select name="tipo" id="tipo"><option value="">Todos</option>{% for valor, nome in tipos %}<option value="{{ valor }}"{% if filtros.tipo == valor %} selected{% endif %}>{{ nome }}</option>{% endfor %}</select>
+      </div>
+      <div class="form-field"><label for="inicio">De</label><input type="date" name="inicio" id="inicio" value="{{ filtros.inicio }}"></div>
+      <div class="form-field"><label for="fim">Até</label><input type="date" name="fim" id="fim" value="{{ filtros.fim }}"></div>
+      <div class="filtros-acoes form-field-full">
+        <button class="primary-button" type="submit">Filtrar</button>
+        <a class="secondary-button" href="{% url 'relatorio_saude' %}">Limpar</a>
+      </div>
+    </form>
+  </section>
 
-      <h3>Animais</h3>
-      <div class="tabela-scroll">
-        <table>
-          <tr>
-            <th>Nome</th>
-            <th>Espécie</th>
-            <th>Raça</th>
-            <th>Idade</th>
-            <th>Situação</th>
-            {% if eh_admin %}<th>ONG</th>{% endif %}
-            <th>Vacinas</th>
-            <th>Próximo retorno</th>
-          </tr>
+  <section class="animals-panel bloco-relatorio">
+    <div class="panel-heading"><div><h2>Animais</h2><p>Situação e vacinas de cada animal.</p></div><span class="result-count">{{ animais|length }} animal{{ animais|length|pluralize:"is" }}</span></div>
+    <div class="table-wrapper">
+      <table class="animals-table">
+        <thead><tr><th>Nome</th><th>Espécie</th><th>Raça</th><th>Idade</th><th>Situação</th>{% if eh_admin %}<th>ONG</th>{% endif %}<th>Vacinas</th><th>Próximo retorno</th></tr></thead>
+        <tbody>
           {% for a in animais %}
           <tr>
             <td><strong>{{ a.nome }}</strong></td>
             <td>{{ a.get_especie_display }}</td>
-            <td>{% if a.raca %}{{ a.raca }}{% else %}-{% endif %}</td>
+            <td>{{ a.raca|default:"—" }}</td>
             <td>{{ a.idade_texto }}</td>
-            <td><span class="etiqueta">{{ a.get_situacao_display }}</span></td>
+            <td><span class="status-badge {% if a.situacao == 'abrigado' %}status-available{% elif a.situacao == 'em_tratamento' %}status-treatment{% elif a.situacao == 'lar_temporario' %}status-foster{% else %}status-adopted{% endif %}">{{ a.get_situacao_display }}</span></td>
             {% if eh_admin %}<td>{{ a.organizacao.nome }}</td>{% endif %}
             <td>{{ a.total_vacinas }}</td>
-            <td>{% if a.proximo_retorno %}{{ a.proximo_retorno|date:"d/m/Y" }}{% else %}-{% endif %}</td>
+            <td>{% if a.proximo_retorno %}{{ a.proximo_retorno|date:"d/m/Y" }}{% else %}—{% endif %}</td>
           </tr>
           {% empty %}
-          <tr><td colspan="8">Nenhum animal encontrado.</td></tr>
+          <tr><td colspan="8" class="loading-cell">Nenhum animal encontrado.</td></tr>
           {% endfor %}
-        </table>
-      </div>
+        </tbody>
+      </table>
     </div>
+  </section>
 
-    <div class="card">
-      <h3>Histórico de saúde</h3>
-      <div class="tabela-scroll">
-        <table>
-          <tr>
-            <th>Animal</th>
-            {% if eh_admin %}<th>ONG</th>{% endif %}
-            <th>Tipo</th>
-            <th>Descrição</th>
-            <th>Data</th>
-            <th>Retorno</th>
-          </tr>
+  <section class="animals-panel bloco-relatorio">
+    <div class="panel-heading"><div><h2>Histórico de saúde</h2><p>Vacinas, consultas, medicamentos e retornos.</p></div><span class="result-count">{{ registros|length }} registro{{ registros|length|pluralize }}</span></div>
+    <div class="table-wrapper">
+      <table class="animals-table">
+        <thead><tr><th>Animal</th>{% if eh_admin %}<th>ONG</th>{% endif %}<th>Tipo</th><th>Descrição</th><th>Data</th><th>Retorno</th><th>Situação</th></tr></thead>
+        <tbody>
           {% for r in registros %}
           <tr>
             <td><strong>{{ r.animal.nome }}</strong></td>
@@ -220,22 +102,19 @@
             <td>{{ r.data|date:"d/m/Y" }}</td>
             <td>
               {% if r.data_retorno %}
-                {% if r.data_retorno < hoje %}
-                  <span class="vencido">{{ r.data_retorno|date:"d/m/Y" }} (vencido)</span>
-                {% elif r.data_retorno <= limite %}
-                  <span class="proximo">{{ r.data_retorno|date:"d/m/Y" }} (próximo)</span>
-                {% else %}
-                  {{ r.data_retorno|date:"d/m/Y" }}
-                {% endif %}
-              {% else %}-{% endif %}
+                {% if r.status == 'pendente' and r.data_retorno < hoje %}<span class="atrasado">{{ r.data_retorno|date:"d/m/Y" }} (vencido)</span>
+                {% elif r.status == 'pendente' and r.data_retorno <= limite %}<span class="proximo">{{ r.data_retorno|date:"d/m/Y" }} (próximo)</span>
+                {% else %}{{ r.data_retorno|date:"d/m/Y" }}{% endif %}
+              {% else %}—{% endif %}
             </td>
+            <td><span class="care-status {% if r.status == 'concluido' %}completed{% else %}pending{% endif %}">{{ r.get_status_display }}</span></td>
           </tr>
           {% empty %}
-          <tr><td colspan="6">Nenhum registro encontrado.</td></tr>
+          <tr><td colspan="7" class="loading-cell">Nenhum registro encontrado.</td></tr>
           {% endfor %}
-        </table>
-      </div>
+        </tbody>
+      </table>
     </div>
-  </main>
-</body>
-</html>
+  </section>
+</section>
+{% endblock %}

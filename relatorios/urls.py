@@ -2,9 +2,8 @@ from django.urls import path
 
 from . import views
 
-app_name = "relatorios"
-
 urlpatterns = [
-    path("saude/", views.saude, name="saude"),
-    path("saude/csv/", views.saude_csv, name="saude_csv"),
+    path("", views.saude, name="relatorio_saude"),
+    path("saude/", views.saude),
+    path("saude/csv/", views.saude_csv, name="relatorio_saude_csv"),
 ]

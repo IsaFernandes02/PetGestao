@@ -1,0 +1,18 @@
+{% extends "crud/lista.html" %}
+{% block antes_tabela %}
+  {% if alerta_estoque %}
+    <div class="stock-warning">
+      <i data-lucide="triangle-alert"></i>
+      <div><strong>Atenção ao estoque!</strong><span>Existem produtos com quantidade igual ou inferior ao estoque mínimo.</span></div>
+    </div>
+  {% endif %}
+{% endblock %}
+{% block thead %}<th>Produto</th><th>Categoria</th><th>Saldo</th><th>Unidade</th><th>Estoque mínimo</th><th>Situação</th>{% endblock %}
+{% block linha %}
+  <td><div class="animal-name-info"><strong>{{ obj.nome }}</strong><span>Item #{{ obj.pk }}</span></div></td>
+  <td>{{ obj.get_categoria_display }}</td>
+  <td><span class="stock-quantity">{{ obj.saldo_calc|default:0 }}</span></td>
+  <td>{{ obj.get_unidade_display }}</td>
+  <td>{{ obj.estoque_minimo }}</td>
+  <td>{% if obj.estoque_baixo %}<span class="stock-badge low"><i data-lucide="triangle-alert"></i> Estoque baixo</span>{% else %}<span class="stock-badge normal"><i data-lucide="circle-check"></i> Normal</span>{% endif %}</td>
+{% endblock %}

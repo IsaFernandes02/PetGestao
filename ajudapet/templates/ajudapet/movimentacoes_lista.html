@@ -1,0 +1,10 @@
+{% extends "crud/lista.html" %}
+{% block thead %}<th>Produto</th><th>Tipo</th><th>Quantidade</th><th>Data</th><th>Doador</th><th>Observação</th>{% endblock %}
+{% block linha %}
+  <td><div class="animal-name-info"><strong>{{ obj.produto.nome }}</strong><span>{{ obj.produto.get_categoria_display }}</span></div></td>
+  <td><span class="care-status {% if obj.tipo == 'entrada' %}completed{% else %}pending{% endif %}">{{ obj.get_tipo_display }}</span></td>
+  <td><span class="stock-quantity">{% if obj.tipo == 'saida' %}−{% else %}+{% endif %}{{ obj.quantidade }}</span> {{ obj.produto.get_unidade_display|lower }}</td>
+  <td>{{ obj.data|date:"d/m/Y" }}</td>
+  <td>{{ obj.doador.nome|default:"—" }}</td>
+  <td>{{ obj.observacao|default:"—" }}</td>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "crud/lista.html" %}
+{% block thead %}<th>Animal</th><th>Lar temporário</th><th>Entrada</th><th>Previsão de saída</th><th>Situação</th>{% endblock %}
+{% block linha %}
+  <td><div class="foster-person"><strong>{{ obj.animal.nome }}</strong><span>{{ obj.animal.get_especie_display }}</span></div></td>
+  <td><div class="foster-person"><strong>{{ obj.lar.responsavel }}</strong><span>{{ obj.lar.cidade|default:"" }}</span></div></td>
+  <td>{{ obj.data_entrada|date:"d/m/Y" }}</td>
+  <td>{% if obj.previsao_saida %}<span{% if obj.status == 'ativo' and obj.previsao_saida < hoje %} class="atrasado" title="Previsão vencida"{% endif %}>{{ obj.previsao_saida|date:"d/m/Y" }}</span>{% else %}—{% endif %}</td>
+  <td><span class="foster-status {% if obj.status == 'ativo' %}active{% elif obj.status == 'finalizado' %}finished{% else %}cancelled{% endif %}">{{ obj.get_status_display }}</span></td>
+{% endblock %}

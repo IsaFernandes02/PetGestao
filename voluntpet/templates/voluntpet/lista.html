@@ -1,0 +1,10 @@
+{% extends "crud/lista.html" %}
+{% block thead %}<th>Voluntário</th><th>Contato</th><th>Área de atuação</th><th>Disponibilidade</th><th>Cadastro</th><th>Situação</th>{% endblock %}
+{% block linha %}
+  <td><div class="volunteer-name"><strong>{{ obj.nome }}</strong><span>Voluntário #{{ obj.pk }}</span></div></td>
+  <td><div class="volunteer-contact"><span>{{ obj.email }}</span><span>{{ obj.telefone }}</span></div></td>
+  <td><span class="volunteer-area">{{ obj.get_area_display }}</span></td>
+  <td><div class="volunteer-availability">{{ obj.dias_texto|join:", "|default:"Não informada" }}<br><strong>{{ obj.get_periodo_display }}</strong></div></td>
+  <td>{{ obj.criado_em|date:"d/m/Y" }}</td>
+  <td><span class="volunteer-status {% if obj.status == 'ativo' %}active{% else %}inactive{% endif %}">{{ obj.get_status_display }}</span></td>
+{% endblock %}

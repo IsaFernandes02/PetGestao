@@ -1,105 +1,40 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PetCare | PetGestão</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: #f3f6f4; }
-    header { background: #2e7d5b; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
-    header h1 { margin: 0; font-size: 22px; }
-    header a { color: #fff; text-decoration: none; margin-right: 16px; }
-    header button { background: #fff; color: #2e7d5b; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; }
-    main { padding: 24px; max-width: 1000px; margin: 0 auto; }
-    .card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #eee; }
-    .btn { display: inline-block; background: #2e7d5b; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; text-decoration: none; cursor: pointer; font-size: 14px; }
-    .btn-perigo { background: #b00020; }
-    .btn-cinza { background: #777; }
-    .filtros a { margin-right: 12px; color: #2e7d5b; }
-    .filtros a.ativo { font-weight: bold; text-decoration: underline; }
-    .msg { background: #e3f4ea; color: #1f5c40; padding: 10px; border-radius: 8px; margin-bottom: 16px; }
-    .tabela-scroll { overflow-x: auto; }
-    .vencido { color: #b00020; font-weight: bold; }
-    .proximo { color: #b26a00; font-weight: bold; }
-  </style>
-</head>
-<body>
-  <header>
-  <h1>PetGestão</h1>
-  <div>
-    <a href="{% url 'home' %}">Início</a>
-    <a href="{% url 'animais:lista' %}">Animais</a>
-    <a href="{% url 'petcare:lista' %}?tipo=vacina">Vacinas</a>
-    <a href="{% url 'petcare:lista' %}">PetCare</a>
-    <a href="{% url 'relatorios:saude' %}">Relatórios</a> <a href="{% url 'ajudapet:produtos' %}">AjudaPet</a>
-    {% if request.user.perfil.tipo == "admin" %}
-    <a href="{% url 'organizacoes:lista' %}">Organizações</a>
-    {% endif %}
-    <form method="post" action="{% url 'logout' %}" style="display:inline">
-      {% csrf_token %}
-      <button type="submit">Sair</button>
-    </form>
-  </div>
-</header>
-
-  <main>
-    {% for m in messages %}
-      <div class="msg">{{ m }}</div>
-    {% endfor %}
-
-    <div class="card">
-      <h2>PetCare: saúde dos animais</h2>
-      <p><a class="btn" href="{% url 'petcare:criar' %}">+ Novo registro</a></p>
-      <p class="filtros">
-        Filtrar:
-        <a href="{% url 'petcare:lista' %}" class="{% if not tipo %}ativo{% endif %}">Todos</a>
-        <a href="?tipo=vacina" class="{% if tipo == 'vacina' %}ativo{% endif %}">Vacinas</a>
-        <a href="?tipo=consulta" class="{% if tipo == 'consulta' %}ativo{% endif %}">Consultas</a>
-        <a href="?tipo=medicamento" class="{% if tipo == 'medicamento' %}ativo{% endif %}">Medicamentos</a>
-      </p>
-      <div class="tabela-scroll">
-        <table>
-          <tr>
-            <th>Animal</th>
-            <th>Tipo</th>
-            <th>Descrição</th>
-            <th>Data</th>
-            <th>Retorno</th>
-            <th>Ações</th>
-          </tr>
-          {% for r in registros %}
-          <tr>
-            <td>{{ r.animal.nome }}</td>
-            <td>{{ r.get_tipo_display }}</td>
-            <td>{{ r.descricao }}</td>
-            <td>{{ r.data|date:"d/m/Y" }}</td>
-            <td>
-              {% if r.data_retorno %}
-                {% if r.data_retorno < hoje %}
-                  <span class="vencido">{{ r.data_retorno|date:"d/m/Y" }} (vencido)</span>
-                {% elif r.data_retorno <= limite %}
-                  <span class="proximo">{{ r.data_retorno|date:"d/m/Y" }} (próximo)</span>
-                {% else %}
-                  {{ r.data_retorno|date:"d/m/Y" }}
-                {% endif %}
-              {% else %}
-                -
-              {% endif %}
-            </td>
-            <td>
-              <a class="btn btn-cinza" href="{% url 'petcare:editar' r.pk %}">Editar</a>
-              <a class="btn btn-perigo" href="{% url 'petcare:excluir' r.pk %}">Excluir</a>
-            </td>
-          </tr>
-          {% empty %}
-          <tr><td colspan="6">Nenhum registro cadastrado.</td></tr>
-          {% endfor %}
-        </table>
-      </div>
+{% extends "crud/lista.html" %}
+{% block antes_painel %}
+<section class="next-care-panel">
+  <div class="next-care-heading">
+    <div class="next-care-icon"><i data-lucide="calendar-check"></i></div>
+    <div>
+      <h2>Próximos cuidados</h2>
+      <p>Registros pendentes que precisam de acompanhamento.</p>
     </div>
-  </main>
-</body>
-</html>
+  </div>
+  <div class="upcoming-care-list">
+    {% for r in proximos %}
+      <article class="upcoming-care-item">
+        <i data-lucide="{% if r.tipo == 'vacina' %}syringe{% elif r.tipo == 'medicamento' %}pill{% elif r.tipo == 'retorno' %}calendar-clock{% else %}stethoscope{% endif %}"></i>
+        <div>
+          <strong>{{ r.animal.nome }} — {{ r.get_tipo_display }}</strong>
+          <span>{{ r.descricao }}</span>
+          <span class="upcoming-date">{{ r.data_retorno|date:"d/m/Y" }}</span>
+        </div>
+      </article>
+    {% empty %}
+      <p class="care-empty-message">Nenhum próximo cuidado pendente registrado.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block thead %}<th>Animal</th><th>Tipo</th><th>Data</th><th>Próximo cuidado</th><th>Responsável</th><th>Situação</th>{% endblock %}
+{% block linha %}
+  <td>
+    <div class="animal-name-cell">
+      <div class="animal-avatar"><i data-lucide="paw-print"></i></div>
+      <div class="animal-name-info"><strong>{{ obj.animal.nome }}</strong><span>{{ obj.descricao }}</span></div>
+    </div>
+  </td>
+  <td><span class="care-type"><i data-lucide="{% if obj.tipo == 'vacina' %}syringe{% elif obj.tipo == 'medicamento' %}pill{% elif obj.tipo == 'retorno' %}calendar-clock{% else %}stethoscope{% endif %}"></i> {{ obj.get_tipo_display }}</span></td>
+  <td>{{ obj.data|date:"d/m/Y" }}</td>
+  <td>{% if obj.data_retorno %}<span{% if obj.status == 'pendente' and obj.data_retorno < hoje %} class="atrasado" title="Atrasado"{% endif %}>{{ obj.data_retorno|date:"d/m/Y" }}</span>{% else %}—{% endif %}</td>
+  <td>{{ obj.responsavel|default:"—" }}</td>
+  <td><span class="care-status {% if obj.status == 'concluido' %}completed{% else %}pending{% endif %}">{{ obj.get_status_display }}</span></td>
+{% endblock %}
