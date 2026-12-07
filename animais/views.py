@@ -1,75 +1,65 @@
-from django.contrib import messages
-from django.contrib.auth.decorators import login_required
-from django.core.exceptions import PermissionDenied
-from django.shortcuts import get_object_or_404, redirect, render
+from core.crud import Recurso
+from core.escopo import animais_permitidos  # noqa: F401  (reexportado: usado por outros módulos)
+from core.listagem import busca, valido
+from lar_temporario.regras import motivo_bloqueio_exclusao_animal
 
 from .forms import AnimalForm
 from .models import Animal
 
 
-def perfil_do_usuario(user):
-    return getattr(user, "perfil", None)
+def _filtrar(request, qs):
+    q = request.GET.get("q", "")
+    especie = valido(request.GET.get("especie", ""), Animal.ESPECIES)
+    situacao = valido(request.GET.get("situacao", ""), Animal.SITUACOES)
+    qs = busca(qs.select_related("organizacao"), q, "nome", "raca")
+    if especie:
+        qs = qs.filter(especie=especie)
+    if situacao:
+        qs = qs.filter(situacao=situacao)
+    return qs, {"q": q, "especie": especie, "situacao": situacao}
 
 
-def animais_permitidos(user):
-    perfil = perfil_do_usuario(user)
-    if perfil is None:
-        return Animal.objects.none()
-    if perfil.tipo == "admin":
-        return Animal.objects.all()
-    return Animal.objects.filter(organizacao=perfil.organizacao)
+def _contar(total, situacao):
+    return total.filter(situacao=situacao).count()
 
 
-@login_required
-def lista(request):
-    animais = animais_permitidos(request.user).select_related("organizacao")
-    return render(request, "animais/lista.html", {"animais": animais})
+def _contexto(request, total, qs):
+    return {
+        "classe_pagina": "animais-pagina",
+        "cab": {
+            "eyebrow": "GERENCIAMENTO",
+            "titulo": "Animais",
+            "subtitulo": "Gerencie os animais cadastrados na sua organização.",
+            "acao": "Cadastrar animal",
+        },
+        "stats": [
+            {"icone": "paw-print", "cor": "blue", "rotulo": "Total de animais", "valor": total.count()},
+            {"icone": "heart", "cor": "green", "rotulo": "Disponíveis para adoção", "valor": _contar(total, "abrigado")},
+            {"icone": "activity", "cor": "orange", "rotulo": "Em tratamento", "valor": _contar(total, "em_tratamento")},
+            {"icone": "house", "cor": "purple", "rotulo": "Em lar temporário", "valor": _contar(total, "lar_temporario")},
+        ],
+        "painel": {"titulo": "Lista de animais", "subtitulo": "Acompanhe e gerencie os cadastros.", "contagem": "animal,animais"},
+        "filtros_def": [
+            {"nome": "q", "tipo": "busca", "rotulo": "Buscar por nome ou raça..."},
+            {"nome": "especie", "tipo": "select", "rotulo": "Todas as espécies", "opcoes": Animal.ESPECIES},
+            {"nome": "situacao", "tipo": "select", "rotulo": "Todas as situações", "opcoes": Animal.SITUACOES},
+        ],
+        "vazio": {"icone": "paw-print", "titulo": "Nenhum animal encontrado", "texto": "Cadastre o primeiro animal da organização."},
+    }
 
 
-@login_required
-def criar(request):
-    perfil = perfil_do_usuario(request.user)
-    if perfil is None:
-        raise PermissionDenied
-    eh_admin = perfil.tipo == "admin"
-    if not eh_admin and perfil.organizacao is None:
-        raise PermissionDenied
-
-    form = AnimalForm(request.POST or None)
-    if not eh_admin:
-        del form.fields["organizacao"]
-
-    if form.is_valid():
-        animal = form.save(commit=False)
-        if not eh_admin:
-            animal.organizacao = perfil.organizacao
-        animal.save()
-        messages.success(request, "Animal cadastrado.")
-        return redirect("animais:lista")
-    return render(request, "animais/form.html", {"form": form, "titulo": "Novo animal"})
-
-
-@login_required
-def editar(request, pk):
-    animal = get_object_or_404(animais_permitidos(request.user), pk=pk)
-    eh_admin = request.user.perfil.tipo == "admin"
-
-    form = AnimalForm(request.POST or None, instance=animal)
-    if not eh_admin:
-        del form.fields["organizacao"]
-
-    if form.is_valid():
-        form.save()
-        messages.success(request, "Animal atualizado.")
-        return redirect("animais:lista")
-    return render(request, "animais/form.html", {"form": form, "titulo": "Editar animal"})
-
-
-@login_required
-def excluir(request, pk):
-    animal = get_object_or_404(animais_permitidos(request.user), pk=pk)
-    if request.method == "POST":
-        animal.delete()
-        messages.success(request, "Animal excluído.")
-        return redirect("animais:lista")
-    return render(request, "animais/confirmar_exclusao.html", {"animal": animal})
+recurso = Recurso(
+    prefixo="animais",
+    modelo=Animal,
+    formulario=AnimalForm,
+    queryset=animais_permitidos,
+    template_lista="animais/lista.html",
+    singular="animal",
+    eyebrow="GERENCIAMENTO",
+    titulo_novo="Cadastrar animal",
+    titulo_editar="Editar animal",
+    subtitulo_form="Informe os dados do animal.",
+    filtrar=_filtrar,
+    contexto=_contexto,
+    bloqueio_exclusao=motivo_bloqueio_exclusao_animal,
+)

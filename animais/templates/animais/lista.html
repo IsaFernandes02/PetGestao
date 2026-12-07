@@ -1,82 +1,18 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Animais | PetGestão</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: #f3f6f4; }
-    header { background: #2e7d5b; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
-    header h1 { margin: 0; font-size: 22px; }
-    header a { color: #fff; text-decoration: none; margin-right: 16px; }
-    header button { background: #fff; color: #2e7d5b; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; }
-    main { padding: 24px; max-width: 900px; margin: 0 auto; }
-    .card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #eee; }
-    .btn { display: inline-block; background: #2e7d5b; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; text-decoration: none; cursor: pointer; font-size: 14px; }
-    .btn-perigo { background: #b00020; }
-    .btn-cinza { background: #777; }
-    .msg { background: #e3f4ea; color: #1f5c40; padding: 10px; border-radius: 8px; margin-bottom: 16px; }
-    .tabela-scroll { overflow-x: auto; }
-  </style>
-</head>
-<body>
-  <header>
-  <h1>PetGestão</h1>
-  <div>
-    <a href="{% url 'home' %}">Início</a>
-    <a href="{% url 'animais:lista' %}">Animais</a>
-    <a href="{% url 'petcare:lista' %}?tipo=vacina">Vacinas</a>
-    <a href="{% url 'petcare:lista' %}">PetCare</a>
-    <a href="{% url 'relatorios:saude' %}">Relatórios</a> <a href="{% url 'ajudapet:produtos' %}">AjudaPet</a>
-    {% if request.user.perfil.tipo == "admin" %}
-    <a href="{% url 'organizacoes:lista' %}">Organizações</a>
-    {% endif %}
-    <form method="post" action="{% url 'logout' %}" style="display:inline">
-      {% csrf_token %}
-      <button type="submit">Sair</button>
-    </form>
-  </div>
-</header>
-
-  <main>
-    {% for m in messages %}
-      <div class="msg">{{ m }}</div>
-    {% endfor %}
-
-    <div class="card">
-      <h2>Animais</h2>
-      <p><a class="btn" href="{% url 'animais:criar' %}">+ Novo animal</a></p>
-      <div class="tabela-scroll">
-        <table>
-          <tr>
-            <th>Nome</th>
-            <th>Espécie</th>
-            <th>Raça</th>
-            <th>Situação</th>
-            {% if request.user.perfil.tipo == "admin" %}<th>ONG</th>{% endif %}
-            <th>Ações</th>
-          </tr>
-          {% for a in animais %}
-          <tr>
-            <td>{{ a.nome }}</td>
-            <td>{{ a.get_especie_display }}</td>
-            <td>{{ a.raca }}</td>
-            <td>{{ a.get_situacao_display }}</td>
-            {% if request.user.perfil.tipo == "admin" %}<td>{{ a.organizacao.nome }}</td>{% endif %}
-            <td>
-              <a class="btn btn-cinza" href="{% url 'animais:editar' a.pk %}">Editar</a>
-              <a class="btn btn-perigo" href="{% url 'animais:excluir' a.pk %}">Excluir</a>
-            </td>
-          </tr>
-          {% empty %}
-          <tr><td colspan="6">Nenhum animal cadastrado.</td></tr>
-          {% endfor %}
-        </table>
-      </div>
+{% extends "crud/lista.html" %}
+{% block thead %}<th>Animal</th><th>Espécie</th><th>Sexo</th><th>Idade</th><th>Porte</th>{% if eh_admin %}<th>ONG</th>{% endif %}<th>Situação</th>{% endblock %}
+{% block linha %}
+  <td>
+    <div class="animal-name-cell">
+      <div class="animal-avatar"><i data-lucide="{% if obj.especie == 'gato' %}cat{% elif obj.especie == 'cao' %}dog{% else %}paw-print{% endif %}"></i></div>
+      <div class="animal-name-info"><strong>{{ obj.nome }}</strong><span>{{ obj.raca|default:"Raça não informada" }}</span></div>
     </div>
-  </main>
-</body>
-</html>
+  </td>
+  <td>{{ obj.get_especie_display }}</td>
+  <td>{{ obj.get_sexo_display }}</td>
+  <td>{{ obj.idade_texto }}</td>
+  <td>{{ obj.get_porte_display|default:"Não informado" }}</td>
+  {% if eh_admin %}<td>{{ obj.organizacao.nome }}</td>{% endif %}
+  <td>
+    <span class="status-badge {% if obj.situacao == 'abrigado' %}status-available{% elif obj.situacao == 'em_tratamento' %}status-treatment{% elif obj.situacao == 'lar_temporario' %}status-foster{% else %}status-adopted{% endif %}">{{ obj.get_situacao_display }}</span>
+  </td>
+{% endblock %}

@@ -1,59 +1,88 @@
-from functools import wraps
-
-from django.contrib import messages
-from django.contrib.auth.decorators import login_required
-from django.core.exceptions import PermissionDenied
+from django.core.cache import cache
 from django.http import JsonResponse
-from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_GET
+from django.conf import settings
+from django.db.models import Count
+
+from core.crud import Recurso, urls_do_recurso
+from core.listagem import busca
 
 from .forms import OrganizacaoForm
 from .models import Organizacao
 from .servicos import CepError, consultar_cep
 
 
-def somente_admin(view):
-    @login_required
-    @wraps(view)
-    def wrapper(request, *args, **kwargs):
-        perfil = getattr(request.user, "perfil", None)
-        if perfil is None or perfil.tipo != "admin":
-            raise PermissionDenied
-        return view(request, *args, **kwargs)
-
-    return wrapper
+def _filtrar(request, qs):
+    q = request.GET.get("q", "")
+    return busca(qs, q, "nome", "cnpj", "cidade"), {"q": q}
 
 
-@somente_admin
-def lista(request):
-    organizacoes = Organizacao.objects.all().order_by("nome")
-    return render(request, "organizacoes/lista.html", {"organizacoes": organizacoes})
+def _contexto(request, total, qs):
+    return {
+        "cab": {
+            "eyebrow": "PLATAFORMA",
+            "titulo": "Organizações",
+            "subtitulo": "Administre as ONGs cadastradas na plataforma.",
+            "acao": "Nova organização",
+        },
+        "stats": [
+            {"icone": "building-2", "cor": "blue", "rotulo": "Organizações", "valor": total.count()},
+            {"icone": "paw-print", "cor": "green", "rotulo": "Animais cadastrados", "valor": _total_animais()},
+        ],
+        "painel": {"titulo": "Lista de organizações", "subtitulo": "Consulte e gerencie as ONGs.", "contagem": "organização,organizações"},
+        "filtros_def": [{"nome": "q", "tipo": "busca", "rotulo": "Buscar por nome, CNPJ ou cidade..."}],
+        "vazio": {"icone": "building-2", "titulo": "Nenhuma organização encontrada", "texto": "Cadastre a primeira organização."},
+    }
 
 
-@somente_admin
-def criar(request):
-    form = OrganizacaoForm(request.POST or None)
-    if form.is_valid():
-        form.save()
-        messages.success(request, "Organização cadastrada.")
-        return redirect("organizacoes:lista")
-    return render(request, "organizacoes/form.html", {"form": form, "titulo": "Nova organização"})
+def _total_animais():
+    from animais.models import Animal
+
+    return Animal.objects.count()
 
 
-@somente_admin
-def editar(request, pk):
-    organizacao = get_object_or_404(Organizacao, pk=pk)
-    form = OrganizacaoForm(request.POST or None, instance=organizacao)
-    if form.is_valid():
-        form.save()
-        messages.success(request, "Organização atualizada.")
-        return redirect("organizacoes:lista")
-    return render(request, "organizacoes/form.html", {"form": form, "titulo": "Editar organização"})
+def _bloqueio(org):
+    if org.animais.exists() or org.membros.exists():
+        return "Esta organização possui usuários ou animais cadastrados e não pode ser excluída."
+    return None
 
 
-@login_required
-def buscar_cep(request):
+recurso = Recurso(
+    prefixo="organizacoes",
+    modelo=Organizacao,
+    formulario=OrganizacaoForm,
+    queryset=lambda user: Organizacao.objects.all(),
+    template_lista="organizacoes/lista.html",
+    singular="organização",
+    eyebrow="PLATAFORMA",
+    titulo_novo="Nova organização",
+    titulo_editar="Editar organização",
+    subtitulo_form="Dados cadastrais e endereço da ONG.",
+    filtrar=_filtrar,
+    contexto=_contexto,
+    bloqueio_exclusao=_bloqueio,
+    restrito_admin=True,
+    com_cep=True,
+)
+
+
+@require_GET
+def cep_json(request):
+    """
+    Consulta pública de CEP (a tela de cadastro é anônima), com limite por IP.
+    Devolve {cep, rua, bairro, cidade, estado} ou {erro}.
+    """
+    ip = request.META.get("REMOTE_ADDR", "?")
+    chave = f"cep:{ip}"
+    cache.add(chave, 0, timeout=60)
     try:
-        dados = consultar_cep(request.GET.get("cep", ""))
+        usos = cache.incr(chave)
+    except ValueError:
+        usos = 1
+    if usos > settings.CEP_LIMITE_POR_MINUTO:
+        return JsonResponse({"erro": "Muitas consultas. Aguarde um minuto."}, status=429)
+
+    try:
+        return JsonResponse(consultar_cep(request.GET.get("cep", "")))
     except CepError as erro:
         return JsonResponse({"erro": str(erro)}, status=400)
-    return JsonResponse(dados)
