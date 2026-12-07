@@ -1,0 +1,79 @@
+{% extends "base_site.html" %}
+{% block title %}Entrar{% endblock %}
+{% block corpo %}
+<div class="login-page">
+  <main class="login-container">
+    <section class="login-brand">
+      <div class="brand-content">
+        <a href="{% url 'landing' %}" class="brand-logo">
+          <i data-lucide="paw-print"></i>
+          <span>PetGestão</span>
+        </a>
+        <div class="brand-message">
+          <span class="brand-tag">GESTÃO E CUIDADO</span>
+          <h1>Cuidar também é organizar.</h1>
+          <p>Uma gestão mais simples para quem dedica seu tempo a transformar a vida dos animais.</p>
+        </div>
+      </div>
+      <div class="brand-footer"><span>PetGestão · Gestão que faz a diferença</span></div>
+    </section>
+
+    <section class="login-content">
+      <div class="login-card">
+        <header class="login-header">
+          <span class="welcome-label">BEM-VINDO DE VOLTA</span>
+          <h2>Acesse sua conta</h2>
+          <p>Entre com seus dados para continuar.</p>
+        </header>
+
+        <form class="login-form" method="post" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ next }}">
+
+          <div class="form-group">
+            <label for="{{ form.username.id_for_label }}">E-mail</label>
+            <div class="input-wrapper">
+              <i data-lucide="mail"></i>
+              {{ form.username }}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="password-label">
+              <label for="{{ form.password.id_for_label }}">Senha</label>
+            </div>
+            <div class="input-wrapper">
+              <i data-lucide="lock"></i>
+              {{ form.password }}
+              <button type="button" class="toggle-password" data-alternar-senha aria-label="Mostrar senha"><i data-lucide="eye"></i></button>
+            </div>
+          </div>
+
+          <div class="login-options">
+            <label class="remember-option">
+              {{ form.lembrar }}
+              <span>Lembrar de mim</span>
+            </label>
+          </div>
+
+          <div class="login-feedback {% if form.errors %}error{% endif %}" role="alert">
+            {% for erro in form.non_field_errors %}{{ erro }}{% endfor %}
+            {% for erro in form.username.errors %}{{ erro }}{% endfor %}
+            {% for erro in form.password.errors %}{{ erro }}{% endfor %}
+          </div>
+
+          <button type="submit" class="login-button">
+            <span>Entrar na plataforma</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="login-divider"><span>AINDA NÃO TEM UMA CONTA?</span></div>
+        <a href="{% url 'cadastro' %}" class="register-link">Criar minha conta</a>
+
+        <footer class="login-footer"><span>© 2026 PetGestão. Todos os direitos reservados.</span></footer>
+      </div>
+    </section>
+  </main>
+</div>
+{% endblock %}

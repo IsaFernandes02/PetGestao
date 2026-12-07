@@ -1,0 +1,187 @@
+
+/* ========================================
+   PETGESTÃO - MÓDULO VOLUNTPET
+======================================== */
+
+.volunteer-container {
+    padding-bottom: 35px;
+}
+
+.volunteer-stats {
+    margin-bottom: 23px;
+}
+
+.volunteer-panel {
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e7ebf0;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(20, 43, 74, 0.035);
+}
+
+.volunteer-panel .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.volunteer-panel .panel-heading h2 {
+    margin: 0 0 6px;
+    color: #263548;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.volunteer-panel .panel-heading p {
+    margin: 0;
+    color: #8793a3;
+    font-size: 12px;
+}
+
+.volunteer-filters {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 200px 180px;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.volunteer-table {
+    min-width: 950px;
+}
+
+.volunteer-table td {
+    vertical-align: middle;
+}
+
+.volunteer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.volunteer-contact span {
+    color: #7e8998;
+    font-size: 11px;
+}
+
+.volunteer-name {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.volunteer-name strong {
+    color: #263548;
+    font-size: 12px;
+}
+
+.volunteer-name span {
+    color: #8793a3;
+    font-size: 10px;
+}
+
+.volunteer-area {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 20px;
+    background: #edf3fb;
+    color: #356b9f;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.volunteer-availability {
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.volunteer-status {
+    display: inline-flex;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.volunteer-status.active {
+    background: #e8f7ef;
+    color: #21835b;
+}
+
+.volunteer-status.inactive {
+    background: #f1f2f4;
+    color: #737d8b;
+}
+
+/* MODAL */
+
+.volunteer-modal {
+    max-width: 720px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.availability-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #dfe5ec;
+    border-radius: 8px;
+    background: #fafbfd;
+}
+
+.availability-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #526174;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.availability-options input {
+    accent-color: #2878c7;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+    .volunteer-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .volunteer-filters .filter-search {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    .volunteer-panel {
+        padding: 16px 12px;
+    }
+
+    .volunteer-panel .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .volunteer-panel .panel-heading .primary-button {
+        width: 100%;
+    }
+
+    .volunteer-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .volunteer-filters .filter-search {
+        grid-column: auto;
+    }
+
+    .availability-options {
+        gap: 12px;
+    }
+}

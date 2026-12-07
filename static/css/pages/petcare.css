@@ -1,0 +1,203 @@
+
+/* ========================================
+   PETGESTÃO - MÓDULO PETCARE
+======================================== */
+
+.petcare-container {
+    padding-bottom: 35px;
+}
+
+/* INDICADORES */
+
+.petcare-stats {
+    margin-bottom: 22px;
+}
+
+/* PRÓXIMOS CUIDADOS */
+
+.next-care-panel {
+    padding: 21px 23px;
+    margin-bottom: 22px;
+    background: #ffffff;
+    border: 1px solid #e7ebf0;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(20, 43, 74, 0.035);
+}
+
+.next-care-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 17px;
+}
+
+.next-care-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    color: #2878c7;
+    background: #eaf3fc;
+}
+
+.next-care-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.next-care-heading h2 {
+    margin: 0;
+    color: #142b4a;
+    font-size: 16px;
+}
+
+.next-care-heading p {
+    margin: 5px 0 0;
+    color: #7b8795;
+    font-size: 11px;
+}
+
+.upcoming-care-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.upcoming-care-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px;
+    border: 1px solid #edf0f3;
+    border-radius: 9px;
+    background: #fbfcfe;
+}
+
+.upcoming-care-item > svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: #2878c7;
+    margin-top: 2px;
+}
+
+.upcoming-care-item strong {
+    display: block;
+    color: #263548;
+    font-size: 12px;
+}
+
+.upcoming-care-item span {
+    display: block;
+    margin-top: 5px;
+    color: #7b8795;
+    font-size: 10px;
+}
+
+.upcoming-care-item .upcoming-date {
+    color: #2878c7;
+    font-weight: 600;
+}
+
+.care-empty-message {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 14px;
+    color: #7b8795;
+    font-size: 12px;
+}
+
+/* FILTROS */
+
+.petcare-filters {
+    grid-template-columns: minmax(220px, 1fr) 190px 190px;
+}
+
+/* TABELA */
+
+.petcare-table {
+    min-width: 900px;
+}
+
+/* TIPOS DE CUIDADO */
+
+.care-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #536174;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.care-type svg {
+    width: 15px;
+    height: 15px;
+    color: #2878c7;
+}
+
+.care-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.care-status.pending {
+    color: #b67519;
+    background: #fff3df;
+}
+
+.care-status.completed {
+    color: #21835b;
+    background: #e8f7ef;
+}
+
+/* MODAL */
+
+.care-modal {
+    max-width: 680px;
+}
+
+.care-modal .form-grid {
+    gap: 17px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+    .petcare-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .petcare-filters .filter-search {
+        grid-column: 1 / -1;
+    }
+
+    .upcoming-care-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .next-care-panel {
+        padding: 17px 13px;
+    }
+
+    .upcoming-care-list {
+        grid-template-columns: 1fr;
+    }
+
+    .petcare-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .petcare-filters .filter-search {
+        grid-column: auto;
+    }
+}

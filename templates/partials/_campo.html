@@ -1,0 +1,18 @@
+{% if field.is_hidden %}{{ field }}{% else %}
+<div class="form-field{% if field.name in form.largos or field.widget_type == 'textarea' or field.widget_type == 'checkboxselectmultiple' %} form-field-full{% endif %}{% if field.errors %} tem-erro{% endif %}">
+  {% if field.widget_type == 'checkboxselectmultiple' %}
+    <span class="rotulo-grupo">{{ field.label }}{% if field.field.required %} *{% endif %}</span>
+    <div class="availability-options">
+      {% for opcao in field %}
+        <label for="{{ opcao.id_for_label }}">{{ opcao.tag }} <span>{{ opcao.choice_label }}</span></label>
+      {% endfor %}
+    </div>
+  {% else %}
+    <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+    {{ field }}
+    {% if field.name|slice:"-3:" == "cep" %}<small class="cep-status" aria-live="polite"></small>{% endif %}
+  {% endif %}
+  {% if field.help_text %}<small class="campo-ajuda">{{ field.help_text }}</small>{% endif %}
+  {% for erro in field.errors %}<p class="campo-erro" role="alert">{{ erro }}</p>{% endfor %}
+</div>
+{% endif %}

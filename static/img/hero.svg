@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" role="img" aria-label="Ilustração de patas e coração representando o cuidado animal">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf3fc"/>
+      <stop offset="1" stop-color="#cfe3f8"/>
+    </linearGradient>
+    <linearGradient id="paw" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a96e0"/>
+      <stop offset="1" stop-color="#2d6fb3"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="560" fill="url(#bg)"/>
+  <circle cx="540" cy="90" r="150" fill="#ffffff" opacity=".45"/>
+  <circle cx="90" cy="500" r="190" fill="#ffffff" opacity=".35"/>
+  <!-- pata principal -->
+  <g fill="url(#paw)">
+    <ellipse cx="320" cy="340" rx="112" ry="92"/>
+    <ellipse cx="190" cy="236" rx="44" ry="58" transform="rotate(-22 190 236)"/>
+    <ellipse cx="270" cy="170" rx="44" ry="62" transform="rotate(-8 270 170)"/>
+    <ellipse cx="370" cy="170" rx="44" ry="62" transform="rotate(8 370 170)"/>
+    <ellipse cx="450" cy="236" rx="44" ry="58" transform="rotate(22 450 236)"/>
+  </g>
+  <!-- coração -->
+  <path d="M320 392c-34-24-58-44-58-68 0-18 14-30 30-30 11 0 22 6 28 16 6-10 17-16 28-16 16 0 30 12 30 30 0 24-24 44-58 68z" fill="#fff" opacity=".95"/>
+  <!-- patinhas decorativas -->
+  <g fill="#2878c7" opacity=".16">
+    <ellipse cx="96" cy="120" rx="26" ry="22"/><circle cx="72" cy="86" r="9"/><circle cx="96" cy="74" r="9"/><circle cx="120" cy="86" r="9"/>
+    <ellipse cx="548" cy="470" rx="26" ry="22"/><circle cx="524" cy="436" r="9"/><circle cx="548" cy="424" r="9"/><circle cx="572" cy="436" r="9"/>
+  </g>
+</svg>

@@ -1,0 +1,750 @@
+
+/* ========================================
+   PETGESTÃO - TELA DE CADASTRO
+======================================== */
+
+/* CONFIGURAÇÕES GERAIS */
+
+.register-page {
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef2f7;
+    font-family: 'Inter', sans-serif;
+    color: #263548;
+}
+
+/* ========================================
+   RETÂNGULO PRINCIPAL
+======================================== */
+
+.register-page .register-container {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.75fr) minmax(0, 1.25fr);
+    width: 100%;
+    max-width: 1120px;
+    height: min(820px, calc(100svh - 48px));
+    min-height: 540px;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 12px 40px rgba(20, 43, 74, 0.12);
+}
+
+/* ========================================
+   LATERAL INSTITUCIONAL
+======================================== */
+
+.register-page .register-brand {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    padding: clamp(22px, 3vw, 40px);
+    overflow: hidden;
+    background: linear-gradient(145deg, #142b4a, #1d4773);
+    color: #ffffff;
+}
+
+.register-page .brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.register-page .brand-logo svg {
+    width: 30px;
+    height: 30px;
+}
+
+.register-page .brand-content {
+    position: relative;
+    z-index: 1;
+    max-width: 440px;
+    margin: auto 0;
+}
+
+.register-page .brand-eyebrow,
+.register-page .register-eyebrow {
+    display: block;
+    margin-bottom: 15px;
+    color: #91c7f4;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.register-page .brand-content h1 {
+    margin: 0 0 18px;
+    font-size: clamp(27px, 3.2vw, 46px);
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.register-page .brand-content p {
+    max-width: 390px;
+    color: #d0deec;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.register-page .brand-decoration {
+    position: absolute;
+    right: -55px;
+    bottom: 80px;
+    display: grid;
+    place-items: center;
+    width: 270px;
+    height: 270px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    color: rgba(255,255,255,0.12);
+    pointer-events: none;
+}
+
+.register-page .brand-decoration svg {
+    width: 115px;
+    height: 115px;
+}
+
+.register-page .brand-footer {
+    color: #b8cce0;
+    font-size: 11px;
+}
+
+/* ========================================
+   ÁREA DO FORMULÁRIO
+======================================== */
+
+.register-page .register-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+    padding: clamp(16px, 2.5vw, 30px);
+    overflow: hidden;
+}
+
+.register-page .register-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 690px;
+    height: 100%;
+    max-height: 100%;
+    min-width: 0;
+    margin: auto;
+    padding: clamp(16px, 2vw, 25px);
+    overflow: hidden;
+    border: 1px solid #e8edf3;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 10px 35px rgba(20, 43, 74, 0.06);
+}
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.register-page .register-header {
+    flex-shrink: 0;
+    margin-bottom: 18px;
+}
+
+.register-page .register-header .register-eyebrow {
+    margin-bottom: 8px;
+    color: #2878c7;
+}
+
+.register-page .register-header h2 {
+    margin: 0 0 8px;
+    color: #1e334b;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.register-page .register-header p {
+    margin: 0;
+    color: #8793a3;
+    font-size: 13px;
+}
+
+/* ========================================
+   OPÇÕES DE CADASTRO
+======================================== */
+
+.register-page .register-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex-shrink: 0;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.register-page .register-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 75px;
+    padding: 13px;
+    border: 1px solid #e1e7ee;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #68788a;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.register-page .register-option:hover {
+    border-color: #9bbfe2;
+    background: #f8fbff;
+}
+
+.register-page .register-option.active {
+    border-color: #2878c7;
+    background: #eff6fd;
+    color: #2878c7;
+}
+
+.register-page .register-option > svg {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+}
+
+.register-page .register-option span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.register-page .register-option strong {
+    font-size: 12px;
+}
+
+.register-page .register-option small {
+    color: #8793a3;
+    font-size: 10px;
+}
+
+/* ========================================
+   FORMULÁRIOS E ROLAGEM
+======================================== */
+
+.register-page .register-form {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #c5ccd5 transparent;
+}
+
+.register-page .register-form[hidden] {
+    display: none;
+}
+
+.register-page .register-form::-webkit-scrollbar {
+    width: 6px;
+}
+
+.register-page .register-form::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.register-page .register-form::-webkit-scrollbar-thumb {
+    border-radius: 20px;
+    background: #c5ccd5;
+}
+
+.register-page .register-form::-webkit-scrollbar-thumb:hover {
+    background: #929eac;
+}
+
+.register-page .register-form::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* ========================================
+   TÍTULOS DAS SEÇÕES
+======================================== */
+
+.register-page .form-section-heading {
+    margin: 0 0 17px;
+}
+
+.register-page .form-section-heading h3 {
+    margin: 0 0 6px;
+    color: #263548;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.register-page .form-section-heading p {
+    margin: 0;
+    color: #8793a3;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.register-page .account-heading {
+    padding-top: 23px;
+    margin-top: 25px;
+    border-top: 1px solid #edf0f4;
+}
+
+/* ========================================
+   CAMPOS
+======================================== */
+
+.register-page .register-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.register-page .register-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.register-page .register-field.full-width {
+    grid-column: 1 / -1;
+}
+
+.register-page .register-field label {
+    color: #435367;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.register-page .register-field input,
+.register-page .register-field select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #dfe5ec;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #263548;
+    font-family: inherit;
+    font-size: 12px;
+    transition: 0.2s ease;
+}
+
+.register-page .register-field input:focus,
+.register-page .register-field select:focus {
+    border-color: #2878c7;
+    box-shadow: 0 0 0 3px rgba(40,120,199,0.09);
+}
+
+.register-page .register-field input::placeholder {
+    color: #a4adba;
+}
+
+.register-page .register-field small {
+    color: #8793a3;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   SENHAS
+======================================== */
+
+.register-page .password-field {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.register-page .password-field input {
+    padding-right: 43px;
+}
+
+.register-page .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 11px;
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #8793a3;
+    cursor: pointer;
+}
+
+.register-page .password-toggle svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* ========================================
+   TERMOS
+======================================== */
+
+.register-page .terms-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 23px 0;
+    color: #68788a;
+    font-size: 11px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.register-page .terms-check input {
+    flex-shrink: 0;
+    margin-top: 2px;
+    accent-color: #2878c7;
+}
+
+/* ========================================
+   BOTÃO DE CADASTRO
+======================================== */
+
+.register-page .register-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 47px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #2878c7;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.register-page .register-submit:hover {
+    background: #1e65aa;
+}
+
+.register-page .register-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.register-page .register-submit svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* ========================================
+   MENSAGENS DE FEEDBACK
+======================================== */
+
+.register-page .register-feedback {
+    margin: 12px 0 0;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.register-page .register-feedback:empty {
+    display: none;
+}
+
+.register-page .register-feedback.error {
+    color: #c0392b;
+}
+
+.register-page .register-feedback.success {
+    color: #21835b;
+}
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
+.register-page .register-footer {
+    flex-shrink: 0;
+    margin-top: 15px;
+    padding-top: 13px;
+    border-top: 1px solid #edf0f4;
+    color: #8793a3;
+    text-align: center;
+    font-size: 11px;
+}
+
+.register-page .register-footer a {
+    margin-left: 4px;
+    color: #2878c7;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register-page .register-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   NOTEBOOKS E TELAS INTERMEDIÁRIAS
+======================================== */
+
+@media (max-width: 1050px) and (min-width: 751px) {
+
+    .register-page {
+        padding: 16px;
+    }
+
+    .register-page .register-container {
+        grid-template-columns: minmax(220px, 0.65fr) minmax(0, 1.35fr);
+        height: min(850px, calc(100svh - 32px));
+    }
+
+    .register-page .register-brand {
+        padding: 24px;
+    }
+
+    .register-page .register-content {
+        padding: 16px;
+    }
+
+    .register-page .register-card {
+        padding: 18px;
+    }
+
+    .register-page .register-options {
+        gap: 8px;
+    }
+
+    .register-page .register-option {
+        gap: 8px;
+        padding: 10px;
+    }
+}
+
+/* ========================================
+   TABLETS E CELULARES
+======================================== */
+
+@media (max-width: 750px) {
+
+    .register-page {
+        display: block;
+        padding: 12px;
+    }
+
+    .register-page .register-container {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 600px;
+        height: auto;
+        min-height: calc(100svh - 24px);
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 14px;
+    }
+
+    .register-page .register-brand {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 20px 24px;
+    }
+
+    .register-page .brand-content {
+        margin: 18px 0 8px;
+    }
+
+    .register-page .brand-content h1 {
+        max-width: 500px;
+        font-size: clamp(21px, 4vw, 28px);
+        margin-bottom: 8px;
+    }
+
+    .register-page .brand-content p {
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .register-page .brand-decoration,
+    .register-page .brand-footer {
+        display: none;
+    }
+
+    .register-page .register-content {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        overflow: visible;
+    }
+
+    .register-page .register-card {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        padding: 18px;
+        overflow: visible;
+        box-shadow: none;
+    }
+
+    /* Rolagem natural da página em telas pequenas */
+
+    .register-page .register-form {
+        flex: none;
+        min-height: auto;
+        overflow: visible;
+        padding-right: 0;
+    }
+
+    .register-page .register-footer {
+        margin-top: 20px;
+    }
+}
+
+/* ========================================
+   CELULARES
+======================================== */
+
+@media (max-width: 480px) {
+
+    .register-page {
+        padding: 8px;
+    }
+
+    .register-page .register-container {
+        min-height: calc(100svh - 16px);
+        border-radius: 12px;
+    }
+
+    .register-page .register-brand {
+        padding: 17px;
+    }
+
+    .register-page .brand-content {
+        margin-top: 15px;
+    }
+
+    .register-page .brand-content h1 {
+        font-size: 22px;
+    }
+
+    .register-page .register-content {
+        padding: 8px;
+    }
+
+    .register-page .register-card {
+        padding: 15px 12px;
+    }
+
+    .register-page .register-header {
+        margin-bottom: 15px;
+    }
+
+    .register-page .register-header h2 {
+        font-size: 21px;
+    }
+
+    .register-page .register-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .register-page .register-option {
+        min-height: 65px;
+        gap: 7px;
+        padding: 8px;
+    }
+
+    .register-page .register-option > svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .register-page .register-option strong {
+        font-size: 10px;
+    }
+
+    .register-page .register-option small {
+        font-size: 9px;
+    }
+
+    .register-page .register-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .register-page .register-field.full-width {
+        grid-column: auto;
+    }
+
+    .register-page .terms-check {
+        margin: 18px 0;
+    }
+}
+
+/* ========================================
+   CELULARES MUITO ESTREITOS
+======================================== */
+
+@media (max-width: 360px) {
+
+    .register-page .register-options {
+        grid-template-columns: 1fr;
+    }
+
+    .register-page .register-option {
+        min-height: 55px;
+    }
+
+    .register-page .register-header h2 {
+        font-size: 19px;
+    }
+
+    .register-page .register-card {
+        padding: 13px 10px;
+    }
+}
+
+/* ========================================
+   TELAS COM POUCA ALTURA
+======================================== */
+
+@media (min-width: 751px) and (max-height: 650px) {
+
+    .register-page {
+        align-items: flex-start;
+    }
+
+    .register-page .register-container {
+        height: 620px;
+        min-height: 0;
+    }
+}

@@ -1,0 +1,216 @@
+
+/* ========================================
+   PETGESTÃO - LAR TEMPORÁRIO
+======================================== */
+
+.foster-container {
+    padding-bottom: 35px;
+}
+
+.foster-stats {
+    margin-bottom: 23px;
+}
+
+.foster-panel {
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e7ebf0;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(20, 43, 74, 0.035);
+}
+
+/* ABAS */
+
+.foster-tabs {
+    display: flex;
+    gap: 8px;
+    padding-bottom: 17px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #e7ebf0;
+}
+
+.foster-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 17px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #718096;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.foster-tab svg {
+    width: 17px;
+    height: 17px;
+}
+
+.foster-tab:hover {
+    background: #f3f6fa;
+    color: #2878c7;
+}
+
+.foster-tab.active {
+    background: #eaf3fc;
+    color: #2878c7;
+}
+
+.foster-tab-content[hidden] {
+    display: none;
+}
+
+/* CABEÇALHO DAS ABAS */
+
+.foster-tab-content .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.foster-tab-content .panel-heading h2 {
+    margin: 0 0 6px;
+    color: #263548;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.foster-tab-content .panel-heading p {
+    margin: 0;
+    color: #8793a3;
+    font-size: 12px;
+}
+
+/* FILTROS */
+
+.foster-filters {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 200px;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* TABELAS */
+
+.foster-table {
+    min-width: 900px;
+}
+
+.foster-table td {
+    vertical-align: middle;
+}
+
+.foster-person {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.foster-person strong {
+    color: #263548;
+    font-size: 12px;
+}
+
+.foster-person span {
+    color: #8793a3;
+    font-size: 10px;
+}
+
+.foster-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.foster-capacity {
+    color: #263548;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.foster-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.foster-status.available,
+.foster-status.active {
+    background: #e8f7ef;
+    color: #21835b;
+}
+
+.foster-status.occupied {
+    background: #fff3df;
+    color: #b67519;
+}
+
+.foster-status.inactive,
+.foster-status.cancelled {
+    background: #f1f2f4;
+    color: #737d8b;
+}
+
+.foster-status.finished {
+    background: #edf3fb;
+    color: #356b9f;
+}
+
+/* MODAIS */
+
+.foster-modal {
+    width: min(720px, calc(100% - 30px));
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+    .foster-filters {
+        grid-template-columns: 1fr 200px;
+    }
+}
+
+@media (max-width: 650px) {
+    .foster-panel {
+        padding: 16px 12px;
+    }
+
+    .foster-tabs {
+        gap: 5px;
+    }
+
+    .foster-tab {
+        flex: 1;
+        padding: 0 8px;
+        font-size: 11px;
+    }
+
+    .foster-tab-content .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .foster-tab-content .panel-heading .primary-button {
+        width: 100%;
+    }
+
+    .foster-filters {
+        grid-template-columns: 1fr;
+    }
+}

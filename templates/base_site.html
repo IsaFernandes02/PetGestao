@@ -1,0 +1,18 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PetGestão{% endblock %} · PetGestão</title>
+  <meta name="description" content="PetGestão: gestão de animais, saúde, doações, voluntários e lares temporários para ONGs de proteção animal.">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  {% include "partials/_css.html" %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  {% block corpo %}{% endblock %}
+  {% include "partials/_mensagens.html" %}
+  <script src="{% static 'js/vendor/lucide.min.js' %}"></script>
+  {% block scripts_extra %}{% endblock %}
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

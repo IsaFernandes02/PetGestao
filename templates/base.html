@@ -1,0 +1,78 @@
+{% extends "base_site.html" %}
+{% block corpo %}
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <a href="{% url 'dashboard' %}" class="sidebar-brand">
+      <div class="sidebar-logo"><i data-lucide="paw-print"></i></div>
+      <div>
+        <strong>PetGestão</strong>
+        <span>Gestão que transforma</span>
+      </div>
+    </a>
+
+    <nav class="sidebar-nav" aria-label="Menu principal">
+      <span class="nav-section-title">MENU PRINCIPAL</span>
+      {% for item in menu_itens %}
+        <a href="{{ item.url }}" class="nav-link{% if item.ativo %} active{% endif %}"{% if item.ativo %} aria-current="page"{% endif %}>
+          <i data-lucide="{{ item.icone }}"></i>
+          <span>{{ item.rotulo }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="{% url 'perfil' %}" class="nav-link{% if request.path == '/perfil/' %} active{% endif %}">
+        <i data-lucide="user-round"></i><span>Meu perfil</span>
+      </a>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="nav-link logout"><i data-lucide="log-out"></i><span>Sair</span></button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <div class="topbar-contexto">
+        <i data-lucide="building-2"></i>
+        <span>{% if usuario_org %}{{ usuario_org }}{% else %}Todas as organizações{% endif %}</span>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="{% url 'perfil' %}" class="user-menu" aria-label="Abrir meu perfil">
+          <div class="user-avatar">{{ usuario_iniciais }}</div>
+          <div class="user-info">
+            <strong>{{ usuario_nome }}</strong>
+            <span>{{ usuario_papel }}</span>
+          </div>
+        </a>
+      </div>
+    </header>
+
+    {% block conteudo %}{% endblock %}
+  </main>
+</div>
+
+<dialog id="dialogo-exclusao" class="dialogo" aria-labelledby="dialogo-titulo">
+  <form method="post" id="form-exclusao">
+    {% csrf_token %}
+    <div class="modal-header">
+      <div><h2 id="dialogo-titulo">Confirmar exclusão</h2></div>
+    </div>
+    <div class="confirm-body">
+      <div class="confirm-icon danger"><i data-lucide="trash-2"></i></div>
+      <p id="dialogo-texto">Deseja realmente excluir este item? Essa ação não pode ser desfeita.</p>
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="secondary-button" data-fechar-dialogo>Cancelar</button>
+      <button type="submit" class="primary-button danger-button">Excluir</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

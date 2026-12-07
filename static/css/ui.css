@@ -1,0 +1,389 @@
+/* ========================================
+   PETGESTÃO - COMPONENTES NOVOS E ACABAMENTO VISUAL
+   Carregado por último: refina os estilos dos módulos sem alterar a estrutura.
+======================================== */
+
+/* ---------- CARREGAMENTO ---------- */
+
+.page-loader {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+}
+
+.spinner {
+    width: 34px;
+    height: 34px;
+    border: 3px solid #dbe5f1;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.skeleton {
+    display: block;
+    height: 18px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #eef2f7 25%, #f7f9fc 37%, #eef2f7 63%);
+    background-size: 400% 100%;
+    animation: shimmer 1.3s ease infinite;
+}
+
+.skeleton-row td {
+    padding: 18px 16px;
+}
+
+@keyframes shimmer {
+    0% { background-position: 100% 50%; }
+    100% { background-position: 0 50%; }
+}
+
+/* ---------- AVISOS (TOAST) ---------- */
+
+.toast-stack {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(380px, calc(100vw - 32px));
+}
+
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 14px 14px 16px;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+    font-size: 13px;
+    line-height: 1.45;
+    animation: toast-in 0.3s var(--ease);
+}
+
+.toast span {
+    flex: 1;
+}
+
+.toast-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+.toast-success { border-left-color: var(--green); }
+.toast-success .toast-icon { color: var(--green); }
+.toast-error { border-left-color: var(--red); }
+.toast-error .toast-icon { color: var(--red); }
+.toast-info .toast-icon { color: var(--primary); }
+
+.toast button {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+}
+
+.toast button:hover {
+    background: #f1f4f9;
+    color: var(--text);
+}
+
+.toast button svg {
+    width: 14px;
+    height: 14px;
+}
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ---------- CONFIRMAÇÃO ---------- */
+
+.animal-modal.confirm-modal {
+    max-width: 440px;
+}
+
+.confirm-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 6px 0 4px;
+}
+
+.confirm-body p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.confirm-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.confirm-icon.danger {
+    background: #fdecec;
+    color: var(--red);
+}
+
+.confirm-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.confirm-modal .modal-header {
+    margin-bottom: 8px;
+}
+
+.primary-button.danger-button {
+    background: var(--red);
+    box-shadow: 0 6px 16px rgba(217, 83, 79, 0.28);
+}
+
+.primary-button.danger-button:hover {
+    background: #c2403c;
+}
+
+/* ---------- LOGIN: MODO DEMONSTRAÇÃO ---------- */
+
+.login-page .demo-login-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    margin-top: 10px;
+    border: 1.5px dashed #b9c9dd;
+    border-radius: 12px;
+    background: #f6f9fd;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.login-page .demo-login-button:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.login-page .demo-login-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ---------- ACABAMENTO DOS MÓDULOS ---------- */
+
+.animals-container {
+    animation: page-in 0.35s var(--ease);
+}
+
+.dashboard-container {
+    animation: page-in 0.35s var(--ease);
+}
+
+@keyframes page-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+
+.animal-stat-card,
+.animals-panel,
+.help-panel,
+.foster-panel,
+.next-care-panel {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.animal-stat-card {
+    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.animal-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(20, 43, 74, 0.1);
+}
+
+.primary-button {
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.primary-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.primary-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.primary-button:disabled,
+.login-button:disabled,
+.register-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.animals-table tbody tr {
+    transition: background 0.15s;
+}
+
+.animals-table tbody tr:hover {
+    background: #f8fafd;
+}
+
+.action-button {
+    transition: background 0.15s, color 0.15s, transform 0.15s;
+}
+
+.action-button:hover {
+    transform: translateY(-1px);
+}
+
+.modal-overlay {
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    animation: fade-in 0.2s ease;
+}
+
+.animal-modal {
+    animation: modal-in 0.28s var(--ease);
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modal-in {
+    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: none;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus,
+.animal-filters select:focus,
+.filter-search:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(40, 120, 199, 0.12);
+}
+
+/* ---------- CADASTRO: a página rola inteira (antes o formulário rolava escondido dentro do card) ---------- */
+
+.register-page .register-container {
+    height: auto;
+    min-height: min(820px, calc(100svh - 48px));
+}
+
+.register-page .register-content {
+    align-items: flex-start;
+    overflow: visible;
+}
+
+.register-page .register-card {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+}
+
+.register-page .register-form {
+    flex: none;
+    max-height: none;
+    overflow: visible;
+}
+
+@media (min-width: 901px) {
+    .register-page .register-brand {
+        position: sticky;
+        top: 0;
+        align-self: start;
+        min-height: min(820px, calc(100svh - 48px));
+    }
+}
+
+/* ---------- DETALHES ---------- */
+
+.dashboard-container .welcome-date {
+    text-transform: none;
+}
+
+.dashboard-container .welcome-date::first-letter {
+    text-transform: uppercase;
+}
+
+.modal-overlay {
+    z-index: 2000;
+}
+
+.profile-page .primary-button {
+    background: var(--primary);
+}
+
+.profile-page .primary-button:hover:not(:disabled) {
+    background: var(--primary-hover);
+}
+
+/* ---------- CAMPO DE CEP (ViaCEP) ---------- */
+
+.cep-status {
+    display: block;
+    min-height: 0;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.cep-status:empty {
+    display: none;
+}
+
+.cep-status.loading::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 6px;
+    vertical-align: -1px;
+    border: 2px solid #cfdceb;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+.cep-status.success {
+    color: var(--green);
+}
+
+.cep-status.error {
+    color: var(--red);
+}

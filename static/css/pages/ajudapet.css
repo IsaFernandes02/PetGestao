@@ -1,0 +1,206 @@
+
+/* ========================================
+   PETGESTÃO - MÓDULO AJUDAPET
+======================================== */
+
+.help-container {
+    padding-bottom: 35px;
+}
+
+.help-stats {
+    margin-bottom: 23px;
+}
+
+/* PAINEL PRINCIPAL */
+
+.help-panel {
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e7ebf0;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(20, 43, 74, 0.035);
+}
+
+/* ABAS */
+
+.help-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 17px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #e7ebf0;
+}
+
+.help-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 0 17px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #718096;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.help-tab svg {
+    width: 17px;
+    height: 17px;
+}
+
+.help-tab:hover {
+    background: #f3f6fa;
+    color: #2878c7;
+}
+
+.help-tab.active {
+    background: #eaf3fc;
+    color: #2878c7;
+}
+
+.help-tab-content[hidden] {
+    display: none;
+}
+
+.help-tab-content .panel-heading {
+    margin-bottom: 20px;
+}
+
+/* FILTROS */
+
+.help-filters {
+    grid-template-columns: minmax(220px, 1fr) 190px 190px;
+    margin-bottom: 20px;
+}
+
+/* TABELAS */
+
+.help-table {
+    min-width: 900px;
+}
+
+.help-table td {
+    vertical-align: middle;
+}
+
+/* AVISO DE ESTOQUE */
+
+.stock-warning {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    margin-bottom: 18px;
+    border: 1px solid #f4dfb9;
+    border-radius: 9px;
+    background: #fff8eb;
+    color: #9b681d;
+}
+
+.stock-warning[hidden] {
+    display: none;
+}
+
+.stock-warning > svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+}
+
+.stock-warning strong {
+    display: block;
+    font-size: 12px;
+}
+
+.stock-warning span {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* SITUAÇÃO DO ESTOQUE */
+
+.stock-quantity {
+    color: #263548;
+    font-weight: 600;
+}
+
+.stock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.stock-badge.normal {
+    color: #21835b;
+    background: #e8f7ef;
+}
+
+.stock-badge.low {
+    color: #b67519;
+    background: #fff3df;
+}
+
+/* INDICADORES */
+
+.help-stats .animal-stat-card {
+    min-width: 0;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+    .help-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .help-filters .filter-search {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    .help-panel {
+        padding: 16px 12px;
+    }
+
+    .help-tabs {
+        gap: 5px;
+    }
+
+    .help-tab {
+        flex: 1;
+        padding: 0 8px;
+        font-size: 11px;
+    }
+
+    .help-tab-content .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .help-tab-content .panel-heading .primary-button {
+        width: 100%;
+    }
+
+    .help-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .help-filters .filter-search {
+        grid-column: auto;
+    }
+}

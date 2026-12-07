@@ -1,0 +1,11 @@
+{% if messages %}
+<div class="toast-stack" id="toasts" role="status" aria-live="polite">
+  {% for m in messages %}
+    <div class="toast {% if m.tags == 'error' %}toast-error{% elif m.tags == 'success' %}toast-success{% else %}toast-info{% endif %}">
+      <i class="toast-icon" data-lucide="{% if m.tags == 'error' %}circle-alert{% elif m.tags == 'success' %}circle-check{% else %}info{% endif %}"></i>
+      <span>{{ m }}</span>
+      <button type="button" aria-label="Fechar aviso" data-fechar-toast><i data-lucide="x"></i></button>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}

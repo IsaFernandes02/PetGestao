@@ -1,0 +1,11 @@
+<section class="animal-stats {{ classe_stats }}" aria-label="Indicadores">
+  {% for s in stats %}
+    <article class="animal-stat-card">
+      <div class="stat-icon stat-{{ s.cor }}"><i data-lucide="{{ s.icone }}"></i></div>
+      <div>
+        <span>{{ s.rotulo }}</span>
+        <strong>{{ s.valor }}</strong>
+      </div>
+    </article>
+  {% endfor %}
+</section>

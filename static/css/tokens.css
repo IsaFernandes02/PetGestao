@@ -1,0 +1,56 @@
+/* ========================================
+   PETGESTÃO - TOKENS DE DESIGN
+   Única fonte de cores, tipografia, raios e sombras.
+======================================== */
+
+:root {
+    /* Marca */
+    --navy: #142b4a;
+    --navy-light: #1d3a63;
+    --primary: #2878c7;
+    --primary-hover: #1f68b0;
+    --primary-light: #eaf3fc;
+
+    /* Superfícies e texto */
+    --background: #f4f6fa;
+    --white: #ffffff;
+    --text: #263548;
+    --muted: #7b8795;
+    --border: #e7ebf0;
+
+    /* Estados e categorias */
+    --green: #2e9b72;
+    --orange: #e99b42;
+    --purple: #8a70c5;
+    --cyan: #3c9eb5;
+    --pink: #d66e91;
+    --red: #d9534f;
+
+    /* Compatibilidade com nomes antigos */
+    --animal-navy: var(--navy);
+    --animal-blue: var(--primary);
+    --animal-blue-light: var(--primary-light);
+    --animal-text: var(--text);
+    --animal-muted: var(--muted);
+    --animal-border: var(--border);
+    --animal-background: var(--background);
+    --animal-white: var(--white);
+    --text-secondary: var(--muted);
+    --success: var(--green);
+    --warning: var(--orange);
+    --danger: var(--red);
+
+    /* Forma */
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 18px;
+    --shadow-sm: 0 1px 2px rgba(20, 43, 74, 0.05);
+    --shadow: 0 4px 18px rgba(20, 43, 74, 0.06);
+    --shadow-lg: 0 18px 50px rgba(20, 43, 74, 0.18);
+
+    /* Tipografia */
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+    /* Movimento */
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

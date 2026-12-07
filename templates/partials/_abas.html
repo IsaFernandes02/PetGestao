@@ -1,0 +1,7 @@
+<div class="{{ prefixo_aba }}-tabs" role="navigation" aria-label="Seções">
+  {% for aba in abas %}
+    <a href="{{ aba.url }}" class="{{ prefixo_aba }}-tab{% if aba.ativa %} active{% endif %}"{% if aba.ativa %} aria-current="page"{% endif %}>
+      <i data-lucide="{{ aba.icone }}"></i>{{ aba.rotulo }}
+    </a>
+  {% endfor %}
+</div>

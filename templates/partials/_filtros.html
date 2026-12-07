@@ -1,0 +1,24 @@
+{% if filtros_def %}
+<form method="get" class="animal-filters filtros-form" style="--n: {{ filtros_def|length }}" role="search">
+  {% for f in filtros_def %}
+    {% if f.tipo == "busca" %}
+      <label class="filter-search">
+        <i data-lucide="search"></i>
+        <input type="search" name="{{ f.nome }}" value="{{ f.valor }}" placeholder="{{ f.rotulo }}" aria-label="{{ f.rotulo }}">
+      </label>
+    {% else %}
+      <select name="{{ f.nome }}" aria-label="{{ f.rotulo }}" data-auto-enviar>
+        <option value="">{{ f.rotulo }}</option>
+        {% for valor, texto in f.opcoes %}
+          <option value="{{ valor }}"{% if valor|stringformat:"s" == f.valor|stringformat:"s" %} selected{% endif %}>{{ texto }}</option>
+        {% endfor %}
+      </select>
+    {% endif %}
+  {% endfor %}
+  {% for nome, valor in filtros_ocultos.items %}<input type="hidden" name="{{ nome }}" value="{{ valor }}">{% endfor %}
+  <div class="filtros-acoes">
+    <button type="submit" class="secondary-button">Filtrar</button>
+    {% if filtro_ativo %}<a class="filtros-limpar" href="?{{ filtros_limpar }}">Limpar</a>{% endif %}
+  </div>
+</form>
+{% endif %}

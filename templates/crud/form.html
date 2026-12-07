@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }}{% endblock %}
+{% block conteudo %}
+<section class="animals-container form-pagina">
+  <div class="page-heading">
+    <div>
+      <span class="page-eyebrow">{{ recurso.eyebrow }}</span>
+      <h1>{{ titulo }}</h1>
+      {% if recurso.subtitulo_form %}<p>{{ recurso.subtitulo_form }}</p>{% endif %}
+    </div>
+    <a class="secondary-button" href="{{ voltar }}"><i data-lucide="arrow-left"></i> Voltar</a>
+  </div>
+
+  <section class="animals-panel">
+    <form method="post" novalidate class="form-crud">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="form-erro-geral" role="alert">
+          <i data-lucide="circle-alert"></i>
+          <div>{% for erro in form.non_field_errors %}<p>{{ erro }}</p>{% endfor %}</div>
+        </div>
+      {% endif %}
+      <div class="form-grid">
+        {% for field in form %}{% include "partials/_campo.html" %}{% endfor %}
+      </div>
+      <div class="modal-actions">
+        <a class="secondary-button" href="{{ voltar }}">Cancelar</a>
+        <button type="submit" class="primary-button"><i data-lucide="save"></i> Salvar</button>
+      </div>
+    </form>
+  </section>
+</section>
+{% endblock %}

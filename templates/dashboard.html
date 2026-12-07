@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% load static core_tags %}
+{% block title %}Dashboard{% endblock %}
+{% block conteudo %}
+<div class="dashboard-container">
+  <section class="welcome-section">
+    <div>
+      <span class="welcome-date">{{ hoje|date:"l, j \d\e F \d\e Y" }}</span>
+      <h1>Olá, {{ primeiro_nome }}!</h1>
+      <p>Acompanhe as principais informações da sua organização.</p>
+    </div>
+    <div class="organization-badge">
+      <i data-lucide="building-2"></i>
+      <span>{{ nome_org }}</span>
+    </div>
+  </section>
+
+  <section class="filter-section">
+    <div class="filter-heading">
+      <div>
+        <h2>Visão geral</h2>
+        <p>Acompanhe os dados de gestão.</p>
+      </div>
+      <form method="get" class="period-filter">
+        <label for="periodFilter">Período dos gráficos:</label>
+        <select id="periodFilter" name="periodo" data-auto-enviar>
+          {% for valor, texto in periodos %}<option value="{{ valor }}"{% if valor == periodo %} selected{% endif %}>{{ texto }}</option>{% endfor %}
+        </select>
+      </form>
+    </div>
+  </section>
+
+  <section class="stats-grid" aria-label="Indicadores gerais">
+    <article class="stat-card"><div class="stat-icon blue"><i data-lucide="paw-print"></i></div><div class="stat-content"><span>Animais cadastrados</span><strong>{{ resumo.animais }}</strong><small>Total de animais</small></div></article>
+    <article class="stat-card"><div class="stat-icon green"><i data-lucide="heart-handshake"></i></div><div class="stat-content"><span>Adoções realizadas</span><strong>{{ resumo.adocoes }}</strong><small>Animais adotados</small></div></article>
+    <article class="stat-card"><div class="stat-icon orange"><i data-lucide="stethoscope"></i></div><div class="stat-content"><span>Cuidados pendentes</span><strong>{{ resumo.cuidados_pendentes }}</strong><small>Precisam de atenção</small></div></article>
+    <article class="stat-card"><div class="stat-icon purple"><i data-lucide="house"></i></div><div class="stat-content"><span>Lares temporários</span><strong>{{ resumo.lares_ativos }}</strong><small>Acolhimentos ativos</small></div></article>
+    <article class="stat-card"><div class="stat-icon cyan"><i data-lucide="users"></i></div><div class="stat-content"><span>Voluntários</span><strong>{{ resumo.voluntarios }}</strong><small>Ativos</small></div></article>
+    <article class="stat-card"><div class="stat-icon pink"><i data-lucide="gift"></i></div><div class="stat-content"><span>Doações recebidas</span><strong>{{ resumo.doacoes }}</strong><small>Quantidade de doações</small></div></article>
+  </section>
+
+  <section class="charts-section">
+    <div class="section-heading">
+      <div>
+        <h2>Indicadores e estatísticas</h2>
+        <p>Visualize os dados da organização.</p>
+      </div>
+    </div>
+    <div class="charts-grid">
+      <article class="chart-card">
+        <div class="chart-header"><div><h3>Situação dos animais</h3><p>Distribuição dos animais cadastrados.</p></div><span class="chart-tag">Animais</span></div>
+        <div class="chart-container doughnut-container"><canvas id="grafico-situacao" role="img" aria-label="Situação dos animais"></canvas></div>
+      </article>
+      <article class="chart-card">
+        <div class="chart-header"><div><h3>Entrada e adoção</h3><p>Comparação entre entradas e adoções.</p></div><span class="chart-tag">Movimentação</span></div>
+        <div class="chart-container"><canvas id="grafico-movimento" role="img" aria-label="Entradas e adoções"></canvas></div>
+      </article>
+      <article class="chart-card">
+        <div class="chart-header"><div><h3>Histórico de doações</h3><p>Quantidade de doações recebidas.</p></div><span class="chart-tag">Doações</span></div>
+        <div class="chart-container"><canvas id="grafico-doacoes" role="img" aria-label="Histórico de doações"></canvas></div>
+      </article>
+      <article class="chart-card">
+        <div class="chart-header"><div><h3>Estoque por categoria</h3><p>Quantidade de itens disponíveis.</p></div><span class="chart-tag">Estoque</span></div>
+        <div class="chart-container"><canvas id="grafico-estoque" role="img" aria-label="Estoque por categoria"></canvas></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="bottom-grid">
+    <article class="information-card" id="alertas">
+      <div class="card-heading"><div><h3>Alertas e pendências</h3><p>Informações que precisam de atenção.</p></div><i data-lucide="circle-alert"></i></div>
+      <div class="information-list">
+        {% for a in alertas %}
+          <div class="information-item">
+            <div class="item-indicator {{ a.tipo }}"><i data-lucide="{% if a.tipo == 'success' %}circle-check{% elif a.tipo == 'danger' %}circle-alert{% else %}triangle-alert{% endif %}"></i></div>
+            <div class="item-text"><strong>{{ a.titulo }}</strong><span>{{ a.texto }}</span></div>
+          </div>
+        {% endfor %}
+      </div>
+    </article>
+
+    <article class="information-card">
+      <div class="card-heading"><div><h3>Próximos compromissos</h3><p>Retornos e cuidados dos próximos 30 dias.</p></div><i data-lucide="calendar-days"></i></div>
+      <div class="information-list">
+        {% for c in compromissos %}
+          <div class="information-item">
+            <div class="item-indicator"><i data-lucide="calendar"></i></div>
+            <div class="item-text"><strong>{{ c.titulo }}</strong><span>{{ c.texto }}</span></div>
+          </div>
+        {% empty %}
+          <p class="empty-message">Nenhum compromisso nos próximos dias.</p>
+        {% endfor %}
+      </div>
+    </article>
+
+    <article class="information-card activity-card">
+      <div class="card-heading"><div><h3>Atividades recentes</h3><p>Últimas movimentações registradas.</p></div><i data-lucide="activity"></i></div>
+      <div class="information-list">
+        {% for a in atividades %}
+          <div class="information-item">
+            <div class="item-indicator"><i data-lucide="{{ a.tipo|default:'activity' }}"></i></div>
+            <div class="item-text"><strong>{{ a.titulo }}</strong><span>{{ a.texto }} · há {{ a.quando|timesince }}</span></div>
+          </div>
+        {% empty %}
+          <p class="empty-message">Nenhuma informação registrada.</p>
+        {% endfor %}
+      </div>
+    </article>
+  </section>
+
+  <footer class="dashboard-footer">
+    <span>PetGestão</span>
+    <span>Gestão e cuidado em um só lugar.</span>
+  </footer>
+</div>
+{{ graficos|json_script:"dados-graficos" }}
+{% endblock %}
+{% block scripts_extra %}
+<script src="{% static 'js/vendor/chart.umd.min.js' %}"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

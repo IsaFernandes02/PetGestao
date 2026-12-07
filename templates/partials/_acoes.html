@@ -1,0 +1,8 @@
+{% load core_tags %}
+<div class="action-buttons">
+  <a class="action-button" href="{% recurso_url recurso 'editar' obj.pk %}" title="Editar" aria-label="Editar {{ nome_acao }}"><i data-lucide="pencil"></i></a>
+  <button type="button" class="action-button delete" title="Excluir" aria-label="Excluir {{ nome_acao }}"
+          data-excluir="{% recurso_url recurso 'excluir' obj.pk %}" data-nome="{{ obj }}" data-tipo="{{ recurso.singular }}">
+    <i data-lucide="trash-2"></i>
+  </button>
+</div>

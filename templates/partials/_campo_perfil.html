@@ -1,0 +1,6 @@
+<div class="form-group{% if field.name in largos %} full-width{% endif %}{% if field.errors %} tem-erro{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}
+  {% if field.name == "cep" and not field.field.disabled %}<small class="cep-status" aria-live="polite"></small>{% endif %}
+  {% for erro in field.errors %}<small class="campo-erro" role="alert">{{ erro }}</small>{% endfor %}
+</div>

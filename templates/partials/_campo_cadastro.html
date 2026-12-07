@@ -1,0 +1,14 @@
+<div class="register-field{% if largo %} full-width{% endif %}{% if field.errors %} tem-erro{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+  {% if senha %}
+    <div class="password-field">
+      {{ field }}
+      <button type="button" class="password-toggle" data-alternar-senha aria-label="Mostrar senha"><i data-lucide="eye"></i></button>
+    </div>
+  {% else %}
+    {{ field }}
+  {% endif %}
+  {% if field.name == "cep" %}<small class="cep-status" aria-live="polite"></small>{% endif %}
+  {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+  {% for erro in field.errors %}<small class="campo-erro" role="alert">{{ erro }}</small>{% endfor %}
+</div>

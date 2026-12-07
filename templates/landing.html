@@ -1,0 +1,153 @@
+{% extends "base_site.html" %}
+{% load static %}
+{% block title %}Gestão para ONGs de proteção animal{% endblock %}
+{% block corpo %}
+<div class="landing-page">
+  <header class="landing-header">
+    <div class="header-container">
+      <a href="{% url 'landing' %}" class="landing-logo">
+        <span class="logo-icon"><i data-lucide="paw-print"></i></span>
+        <span>PetGestão</span>
+      </a>
+
+      <button class="menu-toggle" id="landing-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNavigation">
+        <i data-lucide="menu"></i>
+      </button>
+
+      <nav class="main-navigation" id="mainNavigation">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#beneficios">Benefícios</a>
+        <div class="navigation-actions">
+          {% if user.is_authenticated %}
+            <a href="{% url 'dashboard' %}" class="button button-primary">Ir para o painel</a>
+          {% else %}
+            <a href="{% url 'login' %}" class="login-link">Entrar</a>
+            <a href="{% url 'cadastro' %}" class="button button-primary">Começar agora</a>
+          {% endif %}
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section" id="inicio">
+      <div class="hero-container">
+        <div class="hero-content">
+          <span class="section-tag"><i data-lucide="heart"></i> GESTÃO E CUIDADO ANIMAL</span>
+          <h1>Cuidar de quem não pode pedir ajuda <span>também é organizar.</span></h1>
+          <p>Uma plataforma criada para facilitar a rotina de ONGs e protetores independentes, reunindo informações e ferramentas para uma gestão mais organizada.</p>
+          <div class="hero-actions">
+            <a href="{% url 'cadastro' %}" class="button button-primary button-large">Conheça o PetGestão <i data-lucide="arrow-right"></i></a>
+            <a href="#recursos" class="button button-outline button-large">Explorar recursos</a>
+          </div>
+          <div class="hero-highlight">
+            <i data-lucide="circle-check"></i>
+            <span>Mais organização para quem dedica seu tempo ao cuidado animal.</span>
+          </div>
+        </div>
+
+        <div class="hero-image-container">
+          <div class="hero-image">
+            <img src="{% static 'img/hero.svg' %}" alt="Ilustração de patas e coração representando o cuidado animal">
+          </div>
+          <div class="floating-card">
+            <span class="floating-icon"><i data-lucide="heart-handshake"></i></span>
+            <div><strong>Gestão com propósito</strong><span>Cuidado em cada detalhe</span></div>
+          </div>
+          <div class="hero-decoration"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="sobre">
+      <div class="section-container">
+        <div class="section-heading">
+          <span class="section-tag">SOBRE O PROJETO</span>
+          <h2>Organização que faz a diferença</h2>
+          <p>Administrar uma organização de proteção animal envolve diversas responsabilidades. O PetGestão busca reunir essas atividades em um único ambiente, facilitando o acompanhamento das informações.</p>
+        </div>
+        <div class="about-content">
+          <div class="about-card">
+            <div class="about-icon"><i data-lucide="clipboard-list"></i></div>
+            <h3>Informações centralizadas</h3>
+            <p>Reúna os registros e acompanhe as atividades da organização de maneira organizada.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon"><i data-lucide="users"></i></div>
+            <h3>Gestão colaborativa</h3>
+            <p>Facilite a organização das atividades entre administradores e colaboradores.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-icon"><i data-lucide="heart-handshake"></i></div>
+            <h3>Cuidado contínuo</h3>
+            <p>Acompanhe informações importantes relacionadas aos animais e aos seus cuidados.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section" id="recursos">
+      <div class="section-container">
+        <div class="section-heading">
+          <span class="section-tag">RECURSOS DA PLATAFORMA</span>
+          <h2>Tudo organizado em um só lugar</h2>
+          <p>Conheça os módulos que ajudam a organizar as principais atividades de uma ONG ou de um protetor independente.</p>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card"><div class="feature-icon blue"><i data-lucide="paw-print"></i></div><h3>Animais</h3><p>Cadastre animais, acompanhe seus dados e mantenha o histórico de cada um organizado.</p></article>
+          <article class="feature-card"><div class="feature-icon green"><i data-lucide="heart-pulse"></i></div><h3>PetCare</h3><p>Organize informações sobre vacinas, consultas, medicamentos e retornos veterinários.</p></article>
+          <article class="feature-card"><div class="feature-icon orange"><i data-lucide="hand-heart"></i></div><h3>AjudaPet</h3><p>Acompanhe doações recebidas e organize o controle de estoque da organização.</p></article>
+          <article class="feature-card"><div class="feature-icon purple"><i data-lucide="users"></i></div><h3>VoluntPet</h3><p>Organize os dados dos voluntários e facilite o acompanhamento das atividades.</p></article>
+          <article class="feature-card"><div class="feature-icon pink"><i data-lucide="house"></i></div><h3>Lar Temporário</h3><p>Gerencie os lares temporários e acompanhe os acolhimentos dos animais.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefits-section" id="beneficios">
+      <div class="benefits-container">
+        <div class="benefits-content">
+          <span class="section-tag">POR QUE PETGESTÃO?</span>
+          <h2>Menos informações dispersas. Mais organização.</h2>
+          <p>O PetGestão foi pensado para apoiar o trabalho de quem atua na proteção animal, oferecendo ferramentas que facilitam a gestão diária.</p>
+          <ul class="benefits-list">
+            <li><i data-lucide="circle-check"></i> Centralização das informações.</li>
+            <li><i data-lucide="circle-check"></i> Acompanhamento dos animais e seus cuidados.</li>
+            <li><i data-lucide="circle-check"></i> Organização de doações e voluntários.</li>
+            <li><i data-lucide="circle-check"></i> Gerenciamento de lares temporários.</li>
+          </ul>
+        </div>
+        <div class="benefits-visual">
+          <div class="benefits-visual-icon"><i data-lucide="heart-handshake"></i></div>
+          <h3>Tecnologia a favor do cuidado animal.</h3>
+          <p>Uma gestão mais organizada pode ajudar a transformar a rotina de quem protege e cuida.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-content">
+        <span class="section-tag">FAÇA PARTE DESSA INICIATIVA</span>
+        <h2>Sua organização merece uma gestão mais simples.</h2>
+        <p>Conheça o PetGestão e descubra como organizar as atividades da sua organização.</p>
+        <div class="cta-actions">
+          <a href="{% url 'cadastro' %}" class="button button-light button-large">Cadastrar minha organização <i data-lucide="arrow-right"></i></a>
+          <a href="{% url 'login' %}" class="cta-login">Já tenho uma conta</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="footer-container">
+      <a href="{% url 'landing' %}" class="landing-logo footer-logo">
+        <span class="logo-icon"><i data-lucide="paw-print"></i></span>
+        <span>PetGestão</span>
+      </a>
+      <p>Gestão que faz a diferença no cuidado animal.</p>
+      <span class="footer-copy">© 2026 PetGestão. Projeto acadêmico.</span>
+    </div>
+  </footer>
+</div>
+{% endblock %}

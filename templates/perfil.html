@@ -1,0 +1,124 @@
+{% extends "base_site.html" %}
+{% block title %}Meu perfil{% endblock %}
+{% block corpo %}
+<div class="profile-page">
+  <div class="profile-container">
+    <header class="profile-header">
+      <a href="{% url 'dashboard' %}" class="brand">
+        <span class="brand-icon"><i data-lucide="paw-print"></i></span>
+        <span>PetGestão</span>
+      </a>
+      <a href="{% url 'dashboard' %}" class="back-button"><i data-lucide="arrow-left"></i> Voltar</a>
+    </header>
+
+    <main class="profile-main">
+      <div class="page-title">
+        <h1>Meu perfil</h1>
+        <p>Gerencie suas informações pessoais e configurações da conta.</p>
+      </div>
+
+      <section class="profile-overview">
+        <div class="profile-avatar"><span>{{ usuario_iniciais }}</span></div>
+        <div class="profile-identity">
+          <h2>{{ usuario_nome }}</h2>
+          <p>{{ user.email }}</p>
+          <span class="profile-role">{{ papel }}</span>
+        </div>
+      </section>
+
+      <section class="profile-section">
+        <div class="section-heading"><div><h2>Dados pessoais</h2><p>Informações da sua conta no PetGestão.</p></div></div>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="acao" value="dados">
+          <div class="form-grid">
+            {% for field in form_dados %}{% include "partials/_campo_perfil.html" %}{% endfor %}
+          </div>
+          <div class="form-actions"><button type="submit" class="primary-button">Salvar alterações</button></div>
+        </form>
+      </section>
+
+      {% if form_org %}
+      <section class="profile-section">
+        <div class="section-heading"><div><h2>Minha organização</h2><p>Informações da ONG vinculada à sua conta.</p></div></div>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="acao" value="organizacao">
+          {% if form_org.non_field_errors %}<p class="campo-erro">{{ form_org.non_field_errors|join:" " }}</p>{% endif %}
+          <div class="form-grid">
+            {% for field in form_org %}
+              {% include "partials/_campo_perfil.html" with largos=form_org.largos %}
+            {% endfor %}
+          </div>
+          {% if pode_editar_org %}
+            <div class="form-actions"><button type="submit" class="primary-button">Salvar organização</button></div>
+          {% else %}
+            <p class="permission-note" style="display:block">Você pode consultar os dados da organização, mas não possui permissão para editá-los.</p>
+          {% endif %}
+        </form>
+      </section>
+      {% endif %}
+
+      {% if responsavel %}
+      <section class="profile-section">
+        <div class="section-heading"><div><h2>Colaboradores</h2><p>Gerencie as pessoas vinculadas à sua organização.</p></div></div>
+
+        <div class="convite-box">
+          <div>
+            <span class="convite-rotulo">Código de convite</span>
+            <code class="codigo codigo-grande">{{ organizacao.codigo_convite }}</code>
+            <p class="convite-ajuda">Envie este código a quem vai colaborar. A pessoa o informa em <strong>Criar conta → Sou colaborador</strong>.</p>
+          </div>
+          <form method="post" data-confirmar="Gerar um novo código? O código atual deixará de funcionar.">
+            {% csrf_token %}
+            <input type="hidden" name="acao" value="renovar_convite">
+            <button type="submit" class="secondary-button"><i data-lucide="refresh-cw"></i> Gerar novo código</button>
+          </form>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="animals-table">
+            <thead><tr><th>Pessoa</th><th>E-mail</th><th>Papel</th><th>Acesso</th><th></th></tr></thead>
+            <tbody>
+              {% for c in colaboradores %}
+                <tr>
+                  <td><strong>{{ c.usuario.get_full_name|default:c.usuario.username }}</strong></td>
+                  <td>{{ c.usuario.email }}</td>
+                  <td>{% if c.responsavel %}Administrador da ONG{% else %}Colaborador{% endif %}</td>
+                  <td>{% if c.usuario.is_active %}<span class="volunteer-status active">Ativo</span>{% else %}<span class="volunteer-status inactive">Removido</span>{% endif %}</td>
+                  <td>
+                    {% if not c.responsavel and c.usuario.is_active %}
+                      <form method="post" data-confirmar="Remover o acesso desta pessoa?">
+                        {% csrf_token %}
+                        <input type="hidden" name="acao" value="remover_colaborador">
+                        <input type="hidden" name="perfil_id" value="{{ c.pk }}">
+                        <button type="submit" class="action-button delete" title="Remover acesso" aria-label="Remover acesso"><i data-lucide="user-x"></i></button>
+                      </form>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      {% endif %}
+
+      <section class="profile-section">
+        <div class="section-heading"><div><h2>Segurança</h2><p>Atualize sua senha para manter sua conta protegida.</p></div></div>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="acao" value="senha">
+          {% if form_senha.non_field_errors %}<p class="campo-erro">{{ form_senha.non_field_errors|join:" " }}</p>{% endif %}
+          <div class="form-grid">
+            {% for field in form_senha %}{% include "partials/_campo_perfil.html" %}{% endfor %}
+          </div>
+          <div class="form-actions"><button type="submit" class="primary-button">Alterar senha</button></div>
+        </form>
+      </section>
+
+      <footer class="profile-footer"><p>PetGestão — Organização e cuidado em um só lugar.</p></footer>
+    </main>
+  </div>
+</div>
+{% endblock %}

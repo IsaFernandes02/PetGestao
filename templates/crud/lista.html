@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load core_tags %}
+{% block title %}{{ cab.titulo }}{% endblock %}
+{% block conteudo %}
+<section class="animals-container {{ classe_pagina }}">
+  <div class="page-heading">
+    <div>
+      <span class="page-eyebrow">{{ cab.eyebrow }}</span>
+      <h1>{{ cab.titulo }}</h1>
+      <p>{{ cab.subtitulo }}</p>
+    </div>
+    <a class="primary-button" href="{% recurso_url recurso 'novo' %}"><i data-lucide="plus"></i> {{ cab.acao }}</a>
+  </div>
+
+  {% include "partials/_stats.html" %}
+
+  {% block antes_painel %}{% endblock %}
+
+  <section class="animals-panel {{ classe_painel }}">
+    {% if abas %}{% include "partials/_abas.html" %}{% endif %}
+
+    <div class="panel-heading">
+      <div>
+        <h2>{{ painel.titulo }}</h2>
+        <p>{{ painel.subtitulo }}</p>
+      </div>
+      <span class="result-count">{{ total_filtrado|plural:painel.contagem }}</span>
+    </div>
+
+    {% block antes_tabela %}{% endblock %}
+    {% include "partials/_filtros.html" %}
+
+    {% if pagina.object_list %}
+      <div class="table-wrapper">
+        <table class="animals-table {{ classe_tabela }}">
+          <thead><tr>{% block thead %}{% endblock %}<th>Ações</th></tr></thead>
+          <tbody>
+            {% for obj in pagina %}
+              <tr>
+                {% block linha %}{% endblock %}
+                <td>{% include "partials/_acoes.html" with nome_acao=recurso.singular %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% include "partials/_paginacao.html" %}
+    {% else %}
+      <div class="empty-state">
+        <i data-lucide="{{ vazio.icone|default:'search-x' }}"></i>
+        <h3>{{ vazio.titulo|default:"Nenhum registro encontrado" }}</h3>
+        <p>{% if filtro_ativo %}Tente alterar os filtros.{% else %}{{ vazio.texto|default:"Cadastre o primeiro registro para começar." }}{% endif %}</p>
+      </div>
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

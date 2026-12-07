@@ -1,0 +1,497 @@
+
+/* =========================================
+   PETGESTÃO - PERFIL
+========================================= */
+
+.profile-page {
+    min-height: 100vh;
+    margin: 0;
+    background: #f4f6fb;
+    color: #263247;
+    font-family: "Inter", sans-serif;
+}
+
+.profile-page .profile-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.profile-page .profile-header {
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e5e9f0;
+}
+
+.profile-page .profile-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #172b4d;
+    font-size: 21px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.profile-page .brand-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #e8efff;
+    color: #3159a8;
+}
+
+.profile-page .brand-icon i {
+    width: 22px;
+    height: 22px;
+}
+
+.profile-page .back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    min-width: 100px;
+    border: 1px solid #dce3ef;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #34445e;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.profile-page .back-button:hover {
+    background: #edf2fc;
+    border-color: #b9c9e8;
+    color: #244b91;
+}
+
+.profile-page .back-button i {
+    width: 17px;
+    height: 17px;
+}
+
+/* =========================================
+   CONTEÚDO PRINCIPAL
+========================================= */
+
+.profile-page .profile-main {
+    padding: 34px 0 24px;
+}
+
+.profile-page .page-title {
+    margin-bottom: 24px;
+}
+
+.profile-page .page-title h1 {
+    margin: 0 0 8px;
+    color: #172b4d;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.profile-page .page-title p {
+    margin: 0;
+    color: #788397;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   IDENTIFICAÇÃO DO USUÁRIO
+========================================= */
+
+.profile-page .profile-overview {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.profile-page .profile-avatar {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #e8efff;
+    color: #3159a8;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.profile-page .profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-page .profile-identity h2 {
+    margin: 0 0 5px;
+    color: #263247;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.profile-page .profile-identity p {
+    margin: 0 0 9px;
+    color: #7b8799;
+    font-size: 13px;
+}
+
+.profile-page .profile-role {
+    display: inline-flex;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #edf2ff;
+    color: #3159a8;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* =========================================
+   SEÇÕES
+========================================= */
+
+.profile-page .profile-section {
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.profile-page .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 23px;
+}
+
+.profile-page .section-heading h2 {
+    margin: 0 0 6px;
+    color: #263247;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.profile-page .section-heading p {
+    margin: 0;
+    color: #8792a3;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   FORMULÁRIOS E CAMPOS
+========================================= */
+
+.profile-page .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.profile-page .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.profile-page .form-group label {
+    color: #46536a;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile-page .form-group input,
+.profile-page .form-group select {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #34445e;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.profile-page .form-group input::placeholder {
+    color: #a6afbd;
+}
+
+.profile-page .form-group input:focus,
+.profile-page .form-group select:focus {
+    border-color: #5279c5;
+    box-shadow: 0 0 0 3px rgba(82, 121, 197, 0.12);
+}
+
+.profile-page .form-group input:disabled,
+.profile-page .form-group select:disabled,
+.profile-page .form-group input[readonly] {
+    background: #f3f5f8;
+    color: #778397;
+    cursor: not-allowed;
+}
+
+.profile-page .full-width {
+    grid-column: 1 / -1;
+}
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.profile-page .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+.profile-page .primary-button,
+.profile-page .secondary-button {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.profile-page .primary-button {
+    border: 1px solid #3159a8;
+    background: #3159a8;
+    color: #ffffff;
+}
+
+.profile-page .primary-button:hover {
+    border-color: #244783;
+    background: #244783;
+}
+
+.profile-page .secondary-button {
+    border: 1px solid #d5deec;
+    background: #ffffff;
+    color: #3159a8;
+}
+
+.profile-page .secondary-button:hover {
+    background: #edf2fc;
+    border-color: #b9c9e8;
+}
+
+.profile-page .primary-button:disabled,
+.profile-page .secondary-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   COLABORADORES
+========================================= */
+
+.profile-page .collaborators-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.profile-page .collaborators-content p {
+    margin: 0;
+    color: #788397;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.profile-page .collaborators-content button i {
+    width: 16px;
+    height: 16px;
+}
+
+/* =========================================
+   PERMISSÕES
+========================================= */
+
+.profile-page .permission-note {
+    margin: 16px 0 0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: #f1f5fc;
+    color: #53647e;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   MENSAGENS
+========================================= */
+
+.profile-page .profile-message {
+    display: none;
+    padding: 13px 16px;
+    margin: 18px 0;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.profile-page .profile-message.sucesso {
+    display: block;
+    border: 1px solid #b9e3ca;
+    background: #edf9f1;
+    color: #267443;
+}
+
+.profile-page .profile-message.erro {
+    display: block;
+    border: 1px solid #f0c4c4;
+    background: #fff1f1;
+    color: #a63838;
+}
+
+.profile-page .profile-message.info {
+    display: block;
+    border: 1px solid #c9d9f4;
+    background: #eff5ff;
+    color: #3159a8;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.profile-page .profile-footer {
+    padding: 20px 0 28px;
+    text-align: center;
+}
+
+.profile-page .profile-footer p {
+    margin: 0;
+    color: #9aa4b2;
+    font-size: 11px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 700px) {
+    .profile-page .profile-container {
+        padding: 0 18px;
+    }
+
+    .profile-page .profile-header {
+        min-height: 72px;
+    }
+
+    .profile-page .profile-header .brand {
+        font-size: 18px;
+    }
+
+    .profile-page .back-button {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .profile-page .profile-main {
+        padding-top: 25px;
+    }
+
+    .profile-page .page-title h1 {
+        font-size: 23px;
+    }
+
+    .profile-page .profile-overview {
+        gap: 14px;
+        padding: 18px;
+    }
+
+    .profile-page .profile-avatar {
+        width: 62px;
+        height: 62px;
+        min-width: 62px;
+        font-size: 20px;
+    }
+
+    .profile-page .profile-identity h2 {
+        font-size: 16px;
+    }
+
+    .profile-page .profile-section {
+        padding: 19px;
+    }
+
+    .profile-page .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .profile-page .full-width {
+        grid-column: auto;
+    }
+
+    .profile-page .collaborators-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-page .form-actions {
+        justify-content: stretch;
+    }
+
+    .profile-page .form-actions button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .profile-page .profile-container {
+        padding: 0 12px;
+    }
+
+    .profile-page .profile-header .brand {
+        font-size: 16px;
+    }
+
+    .profile-page .back-button {
+        gap: 5px;
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    .profile-page .profile-section {
+        padding: 15px;
+    }
+}

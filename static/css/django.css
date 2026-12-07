@@ -1,0 +1,366 @@
+/* ========================================
+   PETGESTÃO - AJUSTES DA VERSÃO DJANGO (templates)
+   Coisas que no React eram feitas em JavaScript (diálogos, filtros, paginação) ou
+   que só existem no servidor (erros de formulário, código de convite).
+======================================== */
+
+/* ---------- Barra superior ---------- */
+.topbar-contexto {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 8px 14px;
+    border-radius: 12px;
+    background: #f1f4f9;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.topbar-contexto svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    color: var(--primary);
+}
+
+.topbar-contexto span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-footer form {
+    display: contents;
+}
+
+.sidebar-footer button.nav-link {
+    cursor: pointer;
+}
+
+/* ---------- Filtros da listagem (formulário GET) ---------- */
+.animal-filters.filtros-form {
+    grid-template-columns: minmax(220px, 1fr) repeat(var(--n, 2), minmax(150px, 200px));
+    align-items: stretch;
+}
+
+.animal-filters.filtros-form > .filter-search {
+    grid-column: auto;
+}
+
+.animal-filters.filtros-form .filtros-acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.animal-filters.filtros-form .secondary-button {
+    min-height: 42px;
+}
+
+.filtros-limpar {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.filtros-limpar:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 1100px) {
+    .animal-filters.filtros-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .animal-filters.filtros-form > .filter-search {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    .animal-filters.filtros-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Abas como links ---------- */
+.help-tab,
+.foster-tab {
+    text-decoration: none;
+}
+
+/* ---------- Paginação ---------- */
+.paginacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.paginacao .secondary-button {
+    min-height: 36px;
+}
+
+/* ---------- Diálogo de exclusão (<dialog>) ---------- */
+.dialogo {
+    width: min(440px, calc(100vw - 32px));
+    padding: 25px;
+    border: 0;
+    border-radius: 18px;
+    background: #fff;
+    color: var(--text);
+    box-shadow: var(--shadow-lg);
+}
+
+.dialogo[open] {
+    animation: modal-in 0.28s var(--ease);
+}
+
+.dialogo::backdrop {
+    background: rgba(15, 29, 48, 0.58);
+    backdrop-filter: blur(3px);
+}
+
+.dialogo .modal-header {
+    margin-bottom: 8px;
+}
+
+/* ---------- Formulários ---------- */
+.form-pagina .animals-panel {
+    max-width: 900px;
+}
+
+.form-field.tem-erro input,
+.form-field.tem-erro select,
+.form-field.tem-erro textarea,
+.register-field.tem-erro input,
+.register-field.tem-erro select,
+.form-group.tem-erro input,
+.form-group.tem-erro select {
+    border-color: var(--red);
+}
+
+.campo-erro {
+    display: block;
+    margin: 6px 0 0;
+    color: #c24141;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.campo-ajuda {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.rotulo-grupo {
+    display: block;
+    margin-bottom: 7px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-erro-geral {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    border: 1px solid #f3c6c4;
+    border-radius: 10px;
+    background: #fdf0ef;
+    color: #a63a37;
+    font-size: 13px;
+}
+
+.form-erro-geral svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.form-crud .modal-actions .secondary-button,
+.form-crud .modal-actions .primary-button {
+    text-decoration: none;
+}
+
+.register-field small,
+.form-group small {
+    display: block;
+}
+
+.register-field .campo-erro,
+.form-group .campo-erro {
+    margin-top: 6px;
+}
+
+/* ---------- Detalhes de tabela ---------- */
+.atrasado {
+    color: var(--red);
+    font-weight: 600;
+}
+
+code.codigo {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #eef2f7;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+code.codigo-grande {
+    display: inline-block;
+    margin: 6px 0 8px;
+    padding: 8px 14px;
+    font-size: 20px;
+}
+
+/* ---------- Perfil: convite ---------- */
+.convite-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 22px;
+    padding: 18px 20px;
+    border: 1px dashed #b9c9dd;
+    border-radius: 12px;
+    background: #f6f9fd;
+}
+
+.convite-rotulo {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.convite-ajuda {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.profile-page .form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.profile-page .table-wrapper {
+    margin-top: 6px;
+}
+
+.profile-page form[data-confirmar] {
+    margin: 0;
+}
+
+@media (max-width: 650px) {
+    .convite-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ---------- Cadastro: abas como links ---------- */
+a.register-option {
+    text-decoration: none;
+    color: inherit;
+}
+
+.register-page .register-feedback.error {
+    color: #c24141;
+}
+
+/* ---------- Login ---------- */
+.login-page .brand-logo {
+    text-decoration: none;
+}
+
+.login-page .login-feedback:empty {
+    display: none;
+}
+
+/* ---------- Dashboard ---------- */
+.dashboard-container .period-filter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.empty-message {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+}
+
+/* ---------- Relatórios ---------- */
+.acoes-cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.acoes-cabecalho .secondary-button,
+.acoes-cabecalho .primary-button {
+    text-decoration: none;
+}
+
+.bloco-relatorio {
+    margin-top: 22px;
+}
+
+.resumo-listas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    font-size: 13px;
+}
+
+.resumo-listas ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: #536174;
+}
+
+.filtros-rel {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.filtros-rel .filtros-acoes {
+    justify-content: flex-start;
+}
+
+.proximo {
+    color: #b26a00;
+    font-weight: 600;
+}
+
+@media print {
+    .sidebar,
+    .topbar,
+    .filtros-relatorio,
+    .acoes-cabecalho,
+    .toast-stack {
+        display: none !important;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+}
